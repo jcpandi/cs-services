@@ -67,14 +67,6 @@ body {
   100% { box-shadow: 0 0 0 18px rgb(255 106 19 / 0); }
 }
 
-/* Marquee */
-.marquee-track {
-  animation: marquee 38s linear infinite;
-}
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
 /* Service card cursor spotlight */
 .spotlight {
   --mx: 50%;
@@ -125,5 +117,5 @@ select.field option {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .grain::after, .marquee-track, .pulse-ring::before { animation: none; }
+  .grain::after, .pulse-ring::before { animation: none; }
 }

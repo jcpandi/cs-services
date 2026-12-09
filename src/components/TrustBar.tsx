@@ -8,15 +8,6 @@ import { BoltIcon, PinIcon, ShieldIcon } from "./Icons";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const WORDS = [
-  "Septic Repair",
-  "New Septic Systems",
-  "Drain Fields",
-  "Aerobic Systems",
-  "Pumps & Lift Stations",
-  "Risers & Lids",
-];
-
 const PILLARS = [
   {
     Icon: ShieldIcon,
@@ -63,23 +54,7 @@ export default function TrustBar() {
   );
 
   return (
-    <section ref={root} className="relative bg-ink">
-      {/* Marquee */}
-      <div className="relative overflow-hidden border-y border-white/10 bg-hi py-4 -rotate-1 scale-[1.03]">
-        <div className="marquee-track flex w-max gap-10 whitespace-nowrap font-display text-2xl font-extrabold uppercase italic tracking-wide text-ink sm:text-3xl">
-          {[0, 1].map((k) => (
-            <div key={k} className="flex gap-10" aria-hidden={k === 1}>
-              {WORDS.map((w) => (
-                <span key={w} className="flex items-center gap-10">
-                  {w}
-                  <span className="inline-block h-2.5 w-2.5 rotate-45 bg-ink" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
+    <section ref={root} className="grain relative overflow-hidden bg-ink">
       <div className="pillars mx-auto grid max-w-7xl gap-px px-4 py-20 sm:px-6 md:grid-cols-3 md:py-28">
         {PILLARS.map(({ Icon, title, body }) => (
           <div key={title} className="pillar relative px-2 py-6 md:px-8">

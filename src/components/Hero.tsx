@@ -101,7 +101,7 @@ export default function Hero() {
   );
 
   return (
-    <section ref={root} className="grain relative isolate overflow-hidden bg-ink lg:min-h-[100svh] lg:bg-[radial-gradient(ellipse_at_78%_68%,rgba(255,106,19,0.22),transparent_45%),linear-gradient(#070a0e,#141d27)]">
+    <section ref={root} className="grain relative isolate overflow-hidden bg-ink lg:min-h-[100svh] lg:bg-[radial-gradient(ellipse_at_78%_68%,rgba(255,106,19,0.22),transparent_45%),linear-gradient(#070a0e,#141d27_65%,#0a0f14)]">
       {/* Cinematic letterbox */}
       <div className="lb-top pointer-events-none absolute inset-x-0 top-0 z-40 h-1/2 bg-black motion-reduce:hidden" />
       <div className="lb-bot pointer-events-none absolute inset-x-0 bottom-0 z-40 h-1/2 bg-black motion-reduce:hidden" />
@@ -115,6 +115,9 @@ export default function Hero() {
           <SepticScene id="hero" className="h-full w-full" preserve="xMaxYMax meet" sky={false} />
         </div>
       </div>
+
+      {/* Soft fade into the next section */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 hidden h-48 bg-gradient-to-t from-ink to-transparent lg:block" />
 
       <div className="hero-copy relative z-10 mx-auto flex max-w-7xl flex-col justify-center px-4 pb-10 pt-28 sm:px-6 lg:min-h-[100svh] lg:pb-24 lg:pt-32">
         <p className="hero-eyebrow mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] sm:text-sm sm:tracking-[0.18em] text-steel-2">
