@@ -16,7 +16,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -115,8 +114,8 @@ body {
 }
 
 /* Flash the service card a footer link jumps to */
-.svc-card:target {
-  animation: target-flash 2.4s ease-out 0.6s;
+.svc-card.flash {
+  animation: target-flash 2.4s ease-out;
 }
 @keyframes target-flash {
   0%, 60% { border-color: var(--color-hi); box-shadow: 0 0 0 3px rgb(255 106 19 / 0.35), 0 0 60px -10px rgb(255 106 19 / 0.8); }
@@ -153,6 +152,5 @@ select.field option {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   .grain::after, .pulse-ring::before, .pillar-border { animation: none; }
 }

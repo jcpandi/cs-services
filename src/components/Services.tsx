@@ -5,13 +5,14 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { SERVICES, type ServiceKey, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
+import { smoothScrollTo } from "@/lib/smoothScroll";
 import { ArrowIcon, CheckIcon, PhoneIcon, ServiceIcon } from "./Icons";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function requestEstimate(service: ServiceKey) {
   window.dispatchEvent(new CustomEvent("cs:estimate", { detail: service }));
-  document.getElementById("estimate")?.scrollIntoView({ behavior: "smooth" });
+  smoothScrollTo("#estimate");
 }
 
 export default function Services() {

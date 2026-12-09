@@ -7,6 +7,7 @@ import Estimate from "@/components/Estimate";
 import CallBand from "@/components/CallBand";
 import Footer from "@/components/Footer";
 import MobileCallBar from "@/components/MobileCallBar";
+import SmoothAnchors from "@/components/SmoothAnchors";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
       </main>
       <Footer />
       <MobileCallBar />
+      <SmoothAnchors />
     </>
   );
 }

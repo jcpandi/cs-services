@@ -116,7 +116,7 @@ export default function HowItWorks() {
   );
 
   return (
-    <section id="how" ref={root} className="relative bg-ink">
+    <section id="how" data-scroll-offset="0" ref={root} className="relative bg-ink">
       {/* Pinned cinematic walkthrough (all screen sizes) */}
       <div className="how-pin relative hidden h-[100svh] overflow-hidden motion-safe:block">
         <div className="how-scene absolute inset-x-0 top-0 h-[58%] lg:inset-0 lg:h-full">

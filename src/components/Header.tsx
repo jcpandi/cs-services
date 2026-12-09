@@ -49,7 +49,7 @@ export default function Header() {
       className="fixed inset-x-0 top-0 z-50 border-b border-transparent backdrop-blur-[2px] supports-[backdrop-filter]:backdrop-blur-md"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <a href="#" className="h-item shrink-0" aria-label="CS Septic & Services home">
+        <a href="#top" className="h-item shrink-0" aria-label="CS Septic & Services home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-cs-white.png" alt="CS Septic & Services" className="h-logo h-14 w-auto" />
         </a>
