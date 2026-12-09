@@ -134,3 +134,40 @@ export function ServiceIcon({ k, ...props }: P & { k: ServiceKey }) {
       );
   }
 }
+
+export function HomeIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" {...base} {...props}>
+      <path d="M3.5 11 12 4l8.5 7" />
+      <path d="M5.5 9.5V20h13V9.5" />
+      <path d="M10 20v-5.5h4V20" />
+    </svg>
+  );
+}
+
+export function ChatIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" {...base} {...props}>
+      <path d="M4 5.5h16v10H9l-5 4v-14Z" />
+      <path d="M8 9.5h8M8 12.5h5" />
+    </svg>
+  );
+}
+
+export function WrenchIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" {...base} {...props}>
+      <path d="M14.7 4.3a4.5 4.5 0 0 0-5.5 5.8L3.8 15.5a1.9 1.9 0 0 0 2.7 2.7l5.4-5.4a4.5 4.5 0 0 0 5.8-5.5l-2.8 2.8-2.4-.5-.5-2.4 2.7-2.9Z" />
+    </svg>
+  );
+}
+
+export function LayersIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" {...base} {...props}>
+      <path d="m12 4 8.5 4.5L12 13 3.5 8.5 12 4Z" />
+      <path d="m3.5 12.5 8.5 4.5 8.5-4.5" />
+      <path d="m3.5 16.5 8.5 4.5 8.5-4.5" />
+    </svg>
+  );
+}

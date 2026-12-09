@@ -54,13 +54,13 @@ export default function SepticScene({
     >
       <defs>
         <linearGradient id={g("sky")} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#070a0e" />
-          <stop offset="1" stopColor="#141d27" />
+          <stop offset="0" stopColor="#08160f" />
+          <stop offset="1" stopColor="#14302a" />
         </linearGradient>
         <radialGradient id={g("dusk")} cx="0.78" cy="0.53" r="0.45">
-          <stop offset="0" stopColor="#ff6a13" stopOpacity="0.38" />
-          <stop offset="0.45" stopColor="#ff6a13" stopOpacity="0.08" />
-          <stop offset="1" stopColor="#ff6a13" stopOpacity="0" />
+          <stop offset="0" stopColor="#e07a3a" stopOpacity="0.38" />
+          <stop offset="0.45" stopColor="#e07a3a" stopOpacity="0.08" />
+          <stop offset="1" stopColor="#e07a3a" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={g("soil")} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#1d1813" />
@@ -72,7 +72,7 @@ export default function SepticScene({
         </linearGradient>
         <linearGradient id={g("liquid")} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffb25b" stopOpacity="0.28" />
-          <stop offset="1" stopColor="#ff6a13" stopOpacity="0.05" />
+          <stop offset="1" stopColor="#e07a3a" stopOpacity="0.05" />
         </linearGradient>
         <linearGradient id={g("scan")} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#ffb25b" stopOpacity="0" />
@@ -104,22 +104,22 @@ export default function SepticScene({
         {/* Tree line */}
         <path
           className="s-trees"
-          fill="#0c1218"
+          fill="#0c1d16"
           d="M0 470V430l30-18 22 10 28-34 26 26 30-12 24 20 34-40 30 36 26-14 30 22 40-30 30 24 34-8 28 20 36-44 30 40 28-10 30 16 40-26 30 22 26-6 34 18 30-28 28 24 40-14 26 12 34-36 30 34 30-8 28 14 34-30 32 28 30-10 30 14 36-46 28 40 30-6 32 16 30-24 34 22 30-12 28 18 36-36 30 34 28-8 30 12 34-28 30 30 30-14 30 20V470Z"
         />
         <path
-          fill="#090d12"
+          fill="#081510"
           d="M0 470v-22l40-10 40 14 50-18 60 16 50-12 70 14 60-10 70 18 60-14 70 12 60-10 80 16 70-14 60 12 80-10 60 14 70-12 60 16 70-12 60 10 70-14 70 16v14Z"
         />
 
         {/* House */}
         <g className="s-part-house">
-          <path d="M640 368 770 282l130 86" fill="#121a22" stroke="#8b929b" strokeWidth="2" className="s-draw" />
-          <rect x="660" y="362" width="220" height="108" fill="#121a22" stroke="#8b929b" strokeWidth="2" className="s-draw" />
-          <rect x="840" y="300" width="20" height="40" fill="#121a22" stroke="#8b929b" strokeWidth="2" className="s-draw" />
+          <path d="M640 368 770 282l130 86" fill="#11241c" stroke="#8b929b" strokeWidth="2" className="s-draw" />
+          <rect x="660" y="362" width="220" height="108" fill="#11241c" stroke="#8b929b" strokeWidth="2" className="s-draw" />
+          <rect x="840" y="300" width="20" height="40" fill="#11241c" stroke="#8b929b" strokeWidth="2" className="s-draw" />
           <rect x="690" y="390" width="42" height="36" rx="2" fill="#ffb25b" className="s-window" opacity="0.9" filter={url("glow")} />
-          <path d="M711 390v36M690 408h42" stroke="#121a22" strokeWidth="3" />
-          <rect x="800" y="405" width="36" height="65" rx="2" fill="#0a0f14" stroke="#8b929b" strokeWidth="2" />
+          <path d="M711 390v36M690 408h42" stroke="#11241c" strokeWidth="3" />
+          <rect x="800" y="405" width="36" height="65" rx="2" fill="#0a1a13" stroke="#8b929b" strokeWidth="2" />
         </g>
 
         {/* Ground */}
@@ -191,23 +191,23 @@ export default function SepticScene({
         {labels && (
           <g fontFamily="var(--font-barlow-condensed), sans-serif" fontWeight="700" letterSpacing="2" fontSize="15" fill="#d7dbe0">
             <g className="s-label">
-              <path d="M905 524 880 590h-60" stroke="#ff6a13" strokeWidth="1.5" fill="none" />
-              <circle cx="905" cy="524" r="4" fill="#ff6a13" />
+              <path d="M905 524 880 590h-60" stroke="#e07a3a" strokeWidth="1.5" fill="none" />
+              <circle cx="905" cy="524" r="4" fill="#e07a3a" />
               <text x="700" y="595">01 · INLET</text>
             </g>
             <g className="s-label">
-              <path d="M1080 700v50h-40" stroke="#ff6a13" strokeWidth="1.5" fill="none" />
-              <circle cx="1080" cy="700" r="4" fill="#ff6a13" />
+              <path d="M1080 700v50h-40" stroke="#e07a3a" strokeWidth="1.5" fill="none" />
+              <circle cx="1080" cy="700" r="4" fill="#e07a3a" />
               <text x="900" y="755">02 · SEPTIC TANK</text>
             </g>
             <g className="s-label">
-              <path d="M1272 538v-40h40" stroke="#ff6a13" strokeWidth="1.5" fill="none" />
-              <circle cx="1272" cy="538" r="4" fill="#ff6a13" />
+              <path d="M1272 538v-40h40" stroke="#e07a3a" strokeWidth="1.5" fill="none" />
+              <circle cx="1272" cy="538" r="4" fill="#e07a3a" />
               <text x="1318" y="503">03 · D-BOX</text>
             </g>
             <g className="s-label">
-              <path d="M1450 800v40h-60" stroke="#ff6a13" strokeWidth="1.5" fill="none" />
-              <circle cx="1450" cy="800" r="4" fill="#ff6a13" />
+              <path d="M1450 800v40h-60" stroke="#e07a3a" strokeWidth="1.5" fill="none" />
+              <circle cx="1450" cy="800" r="4" fill="#e07a3a" />
               <text x="1232" y="845">04 · DRAIN FIELD</text>
             </g>
           </g>

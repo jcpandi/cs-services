@@ -16,7 +16,7 @@ const barlowCondensed = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: "CS Septic & Services | Septic Repair & New Systems in South Carolina",
+  title: "CS Septic & Services | Septic Repair, Installation & Service in South Carolina",
   description:
     "Septic repair, new septic systems, drain fields, aerobic systems, pumps & lift stations, and risers & lids. Licensed, insured and local to South Carolina.",
   // Non-indexable: noindex / nofollow for every crawler.
@@ -29,13 +29,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0F14",
+  themeColor: "#f6f1e7",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${barlow.variable} ${barlowCondensed.variable} antialiased`}>
-      <body className="bg-ink text-white font-sans">{children}</body>
+      <body className="bg-cream text-ink font-sans">{children}</body>
     </html>
   );
 }

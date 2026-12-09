@@ -93,12 +93,17 @@ export default function HowItWorks() {
         STEPS.forEach((st, i) => {
           const { x, y } = st.focus;
           const s = st.focus.s * zoom;
-          tl.to(cam, { x: 800 - x * s, y: 450 - y * s, scale: s, duration: 1 }, t)
+          // Clamp the camera so the scene's edges never come into view (narrow screens show less of the 16:9 scene)
+          const svg = cam.closest("svg")!.getBoundingClientRect();
+          const half = Math.min(800, (900 * (svg.width / svg.height)) / 2);
+          const camX = gsap.utils.clamp(800 + half - 1600 * s, 800 - half, 800 - x * s);
+          const camY = gsap.utils.clamp(900 - 900 * s, 0, 450 - y * s);
+          tl.to(cam, { x: camX, y: camY, scale: s, duration: 1 }, t)
             .to(PARTS, { opacity: 0.25, duration: 0.6 }, t)
             .to(st.part, { opacity: 1, duration: 0.6 }, t)
             .to(`.how-step-${i}`, { autoAlpha: 1, y: 0, duration: 0.6 }, t + 0.3)
             .to(".how-bar", { scaleY: (i + 1) / STEPS.length, duration: 1 }, t)
-            .to(`.how-dot-${i}`, { backgroundColor: "#ff6a13", scale: 1.3, duration: 0.3 }, t)
+            .to(`.how-dot-${i}`, { backgroundColor: "#d9692b", scale: 1.3, duration: 0.3 }, t)
             .addLabel(`step${i}`, t + 1.1);
           t += 1.7;
           tl.to(`.how-step-${i}`, { autoAlpha: 0, y: -40, duration: 0.5 }, t);
@@ -116,22 +121,22 @@ export default function HowItWorks() {
   );
 
   return (
-    <section id="how" data-scroll-offset="0" ref={root} className="relative bg-ink">
+    <section id="how" data-scroll-offset="0" ref={root} className="relative bg-forest-2 text-white">
       {/* Pinned cinematic walkthrough (all screen sizes) */}
       <div className="how-pin relative hidden h-[100svh] overflow-hidden motion-safe:block">
         <div className="how-scene absolute inset-x-0 top-0 h-[58%] lg:inset-0 lg:h-full">
           <SepticScene id="how" className="h-full w-full" preserve="xMidYMid slice" labels={false} />
         </div>
-        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r lg:block from-ink via-ink/70 to-transparent" style={{ maskImage: "linear-gradient(to right, #000 25%, transparent 60%)" }} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 top-[38%] h-[21%] bg-gradient-to-b from-transparent to-ink lg:hidden" />
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r lg:block from-forest-2 via-forest-2/70 to-transparent" style={{ maskImage: "linear-gradient(to right, #000 25%, transparent 60%)" }} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-forest-2 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-forest-2 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-[38%] h-[21%] bg-gradient-to-b from-transparent to-forest-2 lg:hidden" />
 
         <div className="relative mx-auto flex h-full max-w-7xl items-end px-5 pb-28 sm:px-8 lg:items-center lg:px-6 lg:pb-0">
           {/* progress rail */}
           <div className="absolute left-6 top-1/2 hidden h-64 lg:flex -translate-y-1/2 flex-col items-center justify-between">
             <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/10" />
-            <div className="how-bar absolute top-0 left-[5.5px] h-full w-px origin-top bg-hi" />
+            <div className="how-bar absolute top-0 left-[5.5px] h-full w-px origin-top bg-flow" />
             {STEPS.map((_, i) => (
               <span key={i} className={`how-dot-${i} relative h-3 w-3 rounded-full bg-white/25`} />
             ))}
@@ -139,24 +144,24 @@ export default function HowItWorks() {
 
           <div className="relative h-[38svh] w-full max-w-lg lg:ml-14 lg:h-[420px]">
             <div className="how-intro absolute inset-0 flex flex-col justify-end lg:justify-center">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-hi lg:text-base">How a septic system works</p>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-flow lg:text-base">How a septic system works</p>
               <h2 className="font-display text-5xl font-extrabold uppercase italic leading-[0.88] sm:text-6xl lg:text-7xl">
                 Out of sight.<br />
-                <span className="text-white/40">Never out of mind.</span>
+                <span className="text-sage/60">Never out of mind.</span>
               </h2>
               <p className="mt-4 max-w-md text-base text-white/65 lg:mt-6 lg:text-lg">
-                Scroll to take a look underground and see where each of our services fits in.
+                A quick look underground: how a home septic system works, and where we come in.
               </p>
             </div>
 
             {STEPS.map((st, i) => (
               <div key={st.n} className={`how-step how-step-${i} invisible absolute inset-0 flex flex-col justify-end lg:justify-center`}>
-                <span className="font-display text-6xl font-extrabold italic leading-none text-hi/90 lg:text-8xl">{st.n}</span>
+                <span className="font-display text-6xl font-extrabold italic leading-none text-flow/90 lg:text-8xl">{st.n}</span>
                 <h3 className="mt-2 font-display text-4xl font-extrabold uppercase italic leading-[0.92] sm:text-5xl lg:mt-3">{st.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-white/70 lg:mt-5 lg:text-lg">{st.body}</p>
                 <div className="mt-4 flex flex-wrap gap-2 lg:mt-6">
                   {st.services.map((s) => (
-                    <span key={s} className="rounded-full border border-hi/40 bg-hi/10 px-3 py-1 text-xs lg:px-3.5 lg:py-1.5 lg:text-sm font-semibold uppercase tracking-wider text-hi-2">
+                    <span key={s} className="rounded-full border border-flow/40 bg-flow/10 px-3 py-1 text-xs lg:px-3.5 lg:py-1.5 lg:text-sm font-semibold uppercase tracking-wider text-flow">
                       {s}
                     </span>
                   ))}
@@ -167,7 +172,7 @@ export default function HowItWorks() {
             <div className="how-outro invisible absolute inset-0 flex flex-col justify-end lg:justify-center">
               <h3 className="font-display text-5xl font-extrabold uppercase italic leading-[0.9] lg:text-6xl">
                 One company.<br />
-                <span className="text-hi">The whole system.</span>
+                <span className="text-flow">The whole system.</span>
               </h3>
               <p className="mt-4 max-w-md text-base text-white/70 lg:mt-5 lg:text-lg">
                 From the pipe leaving your house to the last trench in the field, we install it, fix it and keep it running.
@@ -179,24 +184,24 @@ export default function HowItWorks() {
 
       {/* Reduced motion: simple stacked version */}
       <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 motion-safe:hidden">
-        <p className="mb-3 font-semibold uppercase tracking-[0.25em] text-hi">How a septic system works</p>
+        <p className="mb-3 font-semibold uppercase tracking-[0.25em] text-flow">How a septic system works</p>
         <h2 className="font-display text-5xl font-extrabold uppercase italic leading-[0.9]">
-          Out of sight. <span className="text-white/40">Never out of mind.</span>
+          Out of sight. <span className="text-sage/60">Never out of mind.</span>
         </h2>
         <div className="how-scene relative -mx-4 mt-8 h-[260px] sm:-mx-6 sm:h-[360px]">
           <SepticScene id="how-m" className="h-full w-full" preserve="xMaxYMax slice" labels={false} />
-          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-ink to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-forest-2 to-transparent" />
         </div>
         <ol className="mt-8 space-y-8 border-l border-white/10 pl-6">
           {STEPS.map((st) => (
             <li key={st.n} className="how-mstep relative">
-              <span className="absolute -left-[31px] top-2 h-3 w-3 rounded-full bg-hi" />
-              <span className="font-display text-4xl font-extrabold italic text-hi">{st.n}</span>
+              <span className="absolute -left-[31px] top-2 h-3 w-3 rounded-full bg-flow" />
+              <span className="font-display text-4xl font-extrabold italic text-flow">{st.n}</span>
               <h3 className="font-display text-3xl font-extrabold uppercase italic">{st.title}</h3>
               <p className="mt-2 text-white/70">{st.body}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {st.services.map((s) => (
-                  <span key={s} className="rounded-full border border-hi/40 bg-hi/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-hi-2">
+                  <span key={s} className="rounded-full border border-flow/40 bg-flow/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-flow">
                     {s}
                   </span>
                 ))}

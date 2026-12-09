@@ -12,42 +12,58 @@ export const SERVICES: {
   key: ServiceKey;
   title: string;
   blurb: string;
-  points: string[];
+  image: string;
+  alt: string;
 }[] = [
   {
     key: "repair",
     title: "Septic Repair",
-    blurb: "Backups, odors, slow drains or a failed component. We find the cause and fix it right the first time.",
-    points: ["Diagnostics & camera inspection", "Baffles, pipes & tank repair", "Emergency calls"],
+    blurb: "Backups, odors, slow drains or a failed part. We track down the cause and fix it properly.",
+    image: "/photos/repair.webp",
+    alt: "Technician working in an excavated pit beside a septic tank",
   },
   {
     key: "new",
     title: "New Septic Systems",
-    blurb: "Building a home or replacing an old system? We handle it from site evaluation to final inspection.",
-    points: ["Site & soil evaluation", "Permitting support", "Full installation"],
+    blurb: "Building a home or replacing an old system? We take it from site evaluation to final install.",
+    image: "/photos/new-systems.webp",
+    alt: "Excavator lowering a new concrete tank section into a backyard",
   },
   {
     key: "drainfield",
     title: "Drain Fields",
-    blurb: "Soggy yard or sewage smell outside? We repair, rejuvenate and replace failing drain fields.",
-    points: ["Drain field repair", "Full replacement", "Distribution box service"],
+    blurb: "Soggy yard or odors outside? We repair, restore and replace failing drain fields.",
+    image: "/photos/drain-field.webp",
+    alt: "Open trench with gravel bed and pipe for a drain field",
   },
   {
     key: "aerobic",
     title: "Aerobic Systems",
-    blurb: "Install, repair and maintain aerobic treatment units so they stay compliant and running clean.",
-    points: ["Installation", "Aerator & alarm repair", "Maintenance plans"],
+    blurb: "Installation, repair and upkeep for aerobic treatment units and their spray systems.",
+    image: "/photos/aerobic.webp",
+    alt: "Sprinkler watering a green residential lawn",
   },
   {
     key: "pumps",
     title: "Pumps & Lift Stations",
-    blurb: "Pump failure or alarm going off? We repair and replace effluent pumps, floats and lift stations.",
-    points: ["Pump replacement", "Floats & control panels", "Lift station service"],
+    blurb: "Pump down or alarm sounding? We repair and replace pumps, floats and lift stations.",
+    image: "/photos/pumps.webp",
+    alt: "Pump and pipework in an outdoor access pit",
   },
   {
     key: "risers",
     title: "Risers & Lids",
-    blurb: "Bring your tank access to the surface. No more digging up the yard every time it needs service.",
-    points: ["Riser installation", "Secure lid replacement", "Cracked lid repair"],
+    blurb: "Bring tank access up to ground level so service never means digging up the yard.",
+    image: "/photos/risers-lids.webp",
+    alt: "Technician servicing a septic tank through a green lid in the lawn",
   },
+];
+
+// One-page section links used by the header and footer
+export const NAV = [
+  { label: "Services", href: "#services" },
+  { label: "Why Us", href: "#why" },
+  { label: "How It Works", href: "#how" },
+  { label: "Problems", href: "#problems" },
+  { label: "Estimate", href: "#estimate" },
 ];

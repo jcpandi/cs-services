@@ -34,16 +34,19 @@ Three layers, so nothing gets indexed while this is a preview:
 
 ## Sections
 
-Header (sticky, phone button) → Hero (letterbox intro, animated septic cross-section,
-Google rating, call + estimate CTAs, trust chips) → Service marquee + trust pillars →
-Services grid (6 cards, tilt/spotlight hover) → "How it works" (pinned, scroll-driven camera
-through the system, desktop; stacked on mobile) → Estimate (symptom picker that recommends a
-service + short form; form is not wired up) → Call band → Footer. Phones get a sticky call bar.
+Header (sticky, phone + Call Now) → Hero (full-bleed truck photo, Google rating, Call Now +
+Request an Estimate) → Trust strip → Services (6 photo cards; clicking one preselects it in the
+estimate form) → Why Us (photo split) → How it works (pinned, scroll-driven walkthrough of a
+septic system on a dark forest panel) → "Something not working right?" symptom picker
+(guidance only, not a diagnosis) → Estimate form (demo, not wired up) → Final CTA → Footer.
+Phones also get a sticky call bar.
 
-Menu links "About" and "Reviews", plus footer service links, intentionally go nowhere (`#`).
-All motion respects `prefers-reduced-motion`.
+## Photos
 
-## Static export (optional)
+`public/photos/` holds web-optimised WebP files.
 
-`STATIC_EXPORT=1 npm run build` writes a plain static copy to `out/`
-(static export drops the X-Robots-Tag header; meta + robots.txt still apply).
+- `hero-truck*.webp`, `risers-lids.webp`: the client-supplied truck photo. Another company's
+  name and logo on the tank were edited out; get a photo of CS's own truck before launch.
+- Everything else: stock photos from Pexels (free to use under the Pexels license). Shirt
+  logos on `repair.webp` and `new-systems.webp` were blurred. Replace with the client's own
+  job photos when available.
