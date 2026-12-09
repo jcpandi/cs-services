@@ -97,9 +97,10 @@ export default function Services() {
           {SERVICES.map((s, i) => (
             <article
               key={s.key}
+              id={`service-${s.key}`}
               onPointerMove={onMove}
               onPointerLeave={onLeave}
-              className="svc-card spotlight group relative flex flex-col rounded-3xl border border-white/10 bg-gradient-to-b from-ink-3 to-ink p-7 transition-colors duration-300 hover:border-hi/50 [transform-style:preserve-3d]"
+              className="svc-card spotlight group relative flex scroll-mt-28 flex-col rounded-3xl border border-white/10 bg-gradient-to-b from-ink-3 to-ink p-7 transition-colors duration-300 hover:border-hi/50 [transform-style:preserve-3d]"
             >
               <div className="mb-8 flex items-start justify-between">
                 <span className="grid h-16 w-16 place-items-center rounded-2xl bg-hi/10 text-hi ring-1 ring-hi/30 transition duration-500 group-hover:bg-hi group-hover:text-white group-hover:shadow-[0_0_40px_-5px_#ff6a13]">

@@ -114,6 +114,15 @@ body {
   to { --ang: 360deg; }
 }
 
+/* Flash the service card a footer link jumps to */
+.svc-card:target {
+  animation: target-flash 2.4s ease-out 0.6s;
+}
+@keyframes target-flash {
+  0%, 60% { border-color: var(--color-hi); box-shadow: 0 0 0 3px rgb(255 106 19 / 0.35), 0 0 60px -10px rgb(255 106 19 / 0.8); }
+  100% { box-shadow: 0 0 0 0 rgb(255 106 19 / 0); }
+}
+
 .text-outline {
   -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.35);
   color: transparent;
