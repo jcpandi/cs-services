@@ -51,6 +51,7 @@ Phones also get a sticky call bar.
   of CS's own truck before launch.
 - `cta-truck*.webp` (behind "Need septic service? Let's talk."): client-supplied photo. The other
   company's logo on the tank, door and shirt was removed and replaced with CS branding digitally.
+- `why-install.webp`, `why-lid.webp` (Why Us section): client-supplied photos.
 - Everything else: stock photos from Pexels (free to use under the Pexels license). Shirt
   logos on `repair.webp` and `new-systems.webp` were blurred. Replace with the client's own
   job photos when available.
