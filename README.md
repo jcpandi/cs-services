@@ -46,7 +46,9 @@ Phones also get a sticky call bar.
 `public/photos/` holds web-optimised WebP files.
 
 - `hero-truck*.webp`, `risers-lids.webp`: the client-supplied truck photo. Another company's
-  name and logo on the tank were edited out; get a photo of CS's own truck before launch.
+  name and logo on the tank were edited out, and the CS logo plus "Septic service for South
+  Carolina homes" were painted onto the tank digitally (`hero-truck*.webp`). Get a real photo
+  of CS's own truck before launch.
 - Everything else: stock photos from Pexels (free to use under the Pexels license). Shirt
   logos on `repair.webp` and `new-systems.webp` were blurred. Replace with the client's own
   job photos when available.
