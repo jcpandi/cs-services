@@ -34,6 +34,7 @@ const PILLARS = [
 
 export default function TrustBar() {
   const root = useRef<HTMLElement>(null);
+  const hoverFx = useRef<Record<string, gsap.core.Timeline | undefined>>({});
 
   useGSAP(
     () => {
@@ -69,38 +70,28 @@ export default function TrustBar() {
           .from(".pillar-tag", { y: 14, autoAlpha: 0, duration: 0.6, stagger: 0.18 }, 0.8)
           .from(".pillar-title > span", { yPercent: 110, duration: 0.9, stagger: 0.18, ease: "expo.out" }, 0.85)
           .from(".pillar-body", { y: 20, autoAlpha: 0, duration: 0.8, stagger: 0.18 }, 1)
-          .from(".pillar-line", { scaleX: 0, transformOrigin: "left center", duration: 1.2, stagger: 0.18, ease: "expo.out" }, 0.9)
-          .add(() => startIdle(), ">-0.2");
+          .from(".pillar-line", { scaleX: 0, transformOrigin: "left center", duration: 1.2, stagger: 0.18, ease: "expo.out" }, 0.9);
 
-        // Looping "alive" animations once the cards are in
-        let idle: gsap.core.Timeline[] = [];
-        const startIdle = () => {
-          if (idle.length) return;
-          // Shield: glow pulse + light sweep
-          idle.push(
-            gsap.timeline({ repeat: -1, repeatDelay: 1.6 })
+        // Icon effects: built paused, played only while a card is hovered (see onEnter / onLeave)
+        const fx = hoverFx.current;
+        // Shield: glow pulse + light sweep
+        fx.shield = gsap.timeline({ paused: true, repeatDelay: 0.3 })
               .to(".b-shield", { boxShadow: "0 0 0 10px rgba(255,106,19,0), 0 0 45px 4px rgba(255,106,19,0.55)", duration: 0.6, ease: "power2.out" })
-              .fromTo(".b-shield .pillar-shine", { xPercent: -160 }, { xPercent: 160, duration: 0.9, ease: "power2.inOut" }, 0)
-              .to(".b-shield", { boxShadow: "0 0 0 0px rgba(255,106,19,0), 0 0 0px 0px rgba(255,106,19,0)", duration: 0.9 })
-          );
-          // Pin: drop-bounce with ground ripple
-          idle.push(
-            gsap.timeline({ repeat: -1, repeatDelay: 1.2 })
+              .fromTo(".b-shield .pillar-shine", { xPercent: -160 }, { xPercent: 160, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 0)
+              .to(".b-shield", { boxShadow: "0 0 0 0px rgba(255,106,19,0), 0 0 0px 0px rgba(255,106,19,0)", duration: 0.9 });
+        // Pin: drop-bounce with ground ripple
+        fx.pin = gsap.timeline({ paused: true, repeatDelay: 0.2 })
               .to(".b-pin .pillar-icon", { y: -12, duration: 0.35, ease: "power2.out" })
               .to(".b-pin .pillar-icon", { y: 0, duration: 0.55, ease: "bounce.out" })
-              .fromTo(".b-pin .pillar-ripple", { scale: 0.3, autoAlpha: 0.8 }, { scale: 1.9, autoAlpha: 0, duration: 1.1, ease: "power2.out" }, "-=0.45")
-          );
-          // Bolt: electric flicker
-          idle.push(
-            gsap.timeline({ repeat: -1, repeatDelay: 1.8 })
+              .fromTo(".b-pin .pillar-ripple", { scale: 0.3, autoAlpha: 0.8 }, { scale: 1.9, autoAlpha: 0, duration: 1.1, ease: "power2.out", immediateRender: false }, "-=0.45");
+        // Bolt: electric flicker
+        fx.bolt = gsap.timeline({ paused: true, repeatDelay: 0.4 })
               .to(".b-bolt .pillar-icon", { keyframes: { opacity: [1, 0.2, 1, 0.4, 1], scale: [1, 1.18, 0.95, 1.12, 1] }, duration: 0.55, ease: "none" })
-              .to(".b-bolt", { keyframes: { boxShadow: ["0 0 0px rgba(255,178,91,0)", "0 0 50px 6px rgba(255,178,91,0.7)", "0 0 0px rgba(255,178,91,0)"] }, duration: 0.7 }, 0)
-          );
-        };
+              .to(".b-bolt", { keyframes: { boxShadow: ["0 0 0px rgba(255,178,91,0)", "0 0 50px 6px rgba(255,178,91,0.7)", "0 0 0px rgba(255,178,91,0)"] }, duration: 0.7 }, 0);
 
         return () => {
-          idle.forEach((t) => t.kill());
-          idle = [];
+          Object.values(fx).forEach((t) => t?.kill());
+          hoverFx.current = {};
         };
       });
     },
@@ -126,7 +117,16 @@ export default function TrustBar() {
       });
     }
   };
-  const onLeave = (e: React.PointerEvent<HTMLElement>) => {
+  // Hover starts the icon's effect and loops it; leaving lets the current loop finish, then it stops.
+  const onEnter = (key: string) => {
+    const t = hoverFx.current[key];
+    if (!t) return;
+    t.repeat(-1);
+    if (!t.isActive()) t.restart();
+  };
+  const onLeave = (e: React.PointerEvent<HTMLElement>, key?: string) => {
+    const t = key ? hoverFx.current[key] : undefined;
+    if (t?.isActive()) t.repeat(0).play();
     gsap.to(e.currentTarget, { rotateX: 0, rotateY: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.6)" });
   };
 
@@ -136,8 +136,9 @@ export default function TrustBar() {
         {PILLARS.map(({ key, Icon, tag, title, body }, i) => (
           <article
             key={key}
+            onPointerEnter={() => onEnter(key)}
             onPointerMove={onMove}
-            onPointerLeave={onLeave}
+            onPointerLeave={(e) => onLeave(e, key)}
             className="pillar spotlight group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-ink-3/80 to-ink p-7 [transform-style:preserve-3d] md:p-8"
           >
             {/* Orbiting light around the border */}
