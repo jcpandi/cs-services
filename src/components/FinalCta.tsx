@@ -38,14 +38,16 @@ export default function FinalCta() {
       <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/photos/sc-home.webp"
-          alt=""
-          width={1800}
-          height={1200}
+          src="/photos/cta-truck.webp"
+          srcSet="/photos/cta-truck-sm.webp 960w, /photos/cta-truck.webp 1376w"
+          sizes="100vw"
+          alt="CS Septic & Services technician standing beside a septic pump truck outside a home"
+          width={1376}
+          height={768}
           loading="lazy"
-          className="cta-img absolute inset-0 h-full w-full object-cover"
+          className="cta-img absolute inset-0 h-full w-full object-cover object-[72%_center] lg:object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-2/95 via-forest/85 to-forest/55" />
+        <div className="absolute inset-0 bg-forest-2/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-forest-2/95 lg:via-forest-2/70 lg:to-forest/10" />
 
         <div className="cta-copy relative mx-auto max-w-7xl px-6 py-20 sm:px-10 md:py-28">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-flow">South Carolina septic service</p>

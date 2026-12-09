@@ -49,6 +49,8 @@ Phones also get a sticky call bar.
   name and logo on the tank were edited out, and the CS logo plus "Septic service for South
   Carolina homes" were painted onto the tank digitally (`hero-truck*.webp`). Get a real photo
   of CS's own truck before launch.
+- `cta-truck*.webp` (behind "Need septic service? Let's talk."): client-supplied photo. The other
+  company's logo on the tank, door and shirt was removed and replaced with CS branding digitally.
 - Everything else: stock photos from Pexels (free to use under the Pexels license). Shirt
   logos on `repair.webp` and `new-systems.webp` were blurred. Replace with the client's own
   job photos when available.
