@@ -3,7 +3,9 @@ import Hero from "@/components/Hero";
 import TrustBar from "@/components/TrustBar";
 import Services from "@/components/Services";
 import WhyUs from "@/components/WhyUs";
-import HowItWorks from "@/components/HowItWorks";
+// Previous animated illustration version, hidden for now (kept in the code):
+// import HowItWorks from "@/components/HowItWorks";
+import HowItWorksPhotos from "@/components/HowItWorksPhotos";
 import Problems from "@/components/Problems";
 import Estimate from "@/components/Estimate";
 import FinalCta from "@/components/FinalCta";
@@ -20,7 +22,8 @@ export default function Home() {
         <TrustBar />
         <Services />
         <WhyUs />
-        <HowItWorks />
+        {/* <HowItWorks /> */}
+        <HowItWorksPhotos />
         <Problems />
         <Estimate />
         <FinalCta />

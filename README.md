@@ -36,14 +36,15 @@ Three layers, so nothing gets indexed while this is a preview:
 
 Header (sticky, phone + Call Now) → Hero (full-bleed truck photo, Google rating, Call Now +
 Request an Estimate) → Trust strip → Services (6 photo cards; clicking one preselects it in the
-estimate form) → Why Us (photo split) → How it works (pinned, scroll-driven walkthrough of a
-septic system on a dark forest panel) → "Something not working right?" symptom picker
+estimate form) → Why Us (photo split) → How it works (pinned on desktop: the four steps
+on the left with a progress rail, and a photo on the right that changes per step; the older
+animated illustration, `HowItWorks.tsx` + `SepticScene.tsx`, is kept but not rendered) → "Something not working right?" symptom picker
 (guidance only, not a diagnosis) → Estimate form (demo, not wired up) → Final CTA → Footer.
 Phones also get a sticky call bar.
 
 ## Photos
 
-`public/photos/` holds web-optimised WebP files.
+`public/photos/` holds web-optimised WebP files, plus JPEGs for the How it works section.
 
 - `hero-truck*.webp`, `risers-lids.webp`: the client-supplied truck photo. Another company's
   name and logo on the tank were edited out, and the CS logo plus "Septic service for South
@@ -52,6 +53,9 @@ Phones also get a sticky call bar.
 - `cta-truck*.webp` (behind "Need septic service? Let's talk."): client-supplied photo. The other
   company's logo on the tank, door and shirt was removed and replaced with CS branding digitally.
 - `why-install.webp`, `why-lid.webp` (Why Us section): client-supplied photos.
+- `how-*.jpg` (How it works): Pexels photos 17158688 (house), 38146892 (tank), 29274530
+  (pipework) and 37627672 (drain field trench).
+- `tree-*.webp`: rendered tree cut-outs for the (hidden) animated illustration.
 - Everything else: stock photos from Pexels (free to use under the Pexels license). Shirt
   logos on `repair.webp` and `new-systems.webp` were blurred. Replace with the client's own
   job photos when available.

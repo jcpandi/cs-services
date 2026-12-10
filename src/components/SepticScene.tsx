@@ -1,19 +1,115 @@
 /**
- * Stylised cross-section of a home septic system: house -> tank -> distribution box -> drain field.
- * Pure SVG so it stays crisp at any size. Parts carry class names that GSAP animates:
- *   .s-draw   strokes drawn on during intro
- *   .s-flow   dashed "effluent" lines that run continuously
- *   .s-drip   percolation drops below the drain field
- *   .s-scan   x-ray scan beam
- *   .s-label  HUD labels
- *   .s-part-* groups that can be highlighted
+ * Cut-away illustration of a home septic system: house -> inlet -> two-compartment concrete tank ->
+ * distribution box -> gravel drain-field trench. Daytime palette to sit on the cream page.
+ * GSAP hooks (class names):
+ *   .s-cam          camera group (zoomed per step)
+ *   .s-part-*       groups that get highlighted per step
+ *   .s-flow         dashed water lines inside the pipes (dash offset animated)
+ *   .s-drip         drops leaving the perforated pipe
+ *   .s-bubble       gas bubbles rising from the sludge
+ *   .s-settle       solids sinking in the tank
+ *   .s-ripple       liquid surface line
+ *   .s-cloud        clouds drifting
  */
+
+// Small deterministic PRNG so server and client render identical markup
+function rng(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+const GROUND = 470;
+
+function grassPath() {
+  const R = rng(7);
+  let d = `M0 ${GROUND + 2}`;
+  for (let x = 0; x <= 1600; x += 5) {
+    const h = 5 + R() * 9;
+    const lean = (R() - 0.5) * 5;
+    d += `L${r1(x + 1.5 + lean)} ${r1(GROUND - h)}L${x + 3} ${GROUND + 1}`;
+  }
+  return d + `L1600 ${GROUND + 6}L0 ${GROUND + 6}Z`;
+}
+
+function wavy(y: number, amp: number, seed: number) {
+  const R = rng(seed);
+  let d = `M0 ${y}`;
+  for (let x = 100; x <= 1600; x += 100) d += `Q${x - 50} ${r1(y + (R() - 0.5) * amp * 2)} ${x} ${r1(y + (R() - 0.5) * amp)}`;
+  return d;
+}
+
+// Rendered tree images (transparent WebP) placed along the horizon
+const TREE_IMGS = [
+  { src: "/photos/tree-1.webp", ar: 299 / 360 },
+  { src: "/photos/tree-2.webp", ar: 242 / 360 },
+  { src: "/photos/tree-3.webp", ar: 211 / 360 },
+];
+const TREES = (() => {
+  const R = rng(11);
+  const xs = [30, 130, 230, 330, 440, 545, 965, 1070, 1185, 1300, 1420, 1535];
+  return xs.map((x, i) => {
+    const far = i % 2 === 1;
+    const h = Math.round((far ? 120 : 160) + R() * 50);
+    const t = TREE_IMGS[(i * 7 + 1) % 3];
+    const w = Math.round(h * t.ar);
+    return { x: Math.round(x - w / 2), y: GROUND + 3 - h, w, h, src: t.src, far };
+  });
+})();
+
+const ROCKS = (() => {
+  const R = rng(23);
+  const out: { x: number; y: number; rx: number; ry: number; a: number }[] = [];
+  while (out.length < 46) {
+    const x = R() * 1600;
+    const y = 540 + R() * 350;
+    // keep rocks out of the dug areas
+    if (x > 930 && x < 1230 && y < 720) continue;
+    if (x > 1235 && x < 1320 && y < 610) continue;
+    if (x > 1290 && y < 660) continue;
+    const rx = 4 + R() * 12;
+    out.push({ x: r1(x), y: r1(y), rx: r1(rx), ry: r1(rx * (0.55 + R() * 0.3)), a: Math.round(R() * 180) });
+  }
+  return out;
+})();
+
+const ROOTS = (() => {
+  const R = rng(31);
+  return Array.from({ length: 16 }, () => {
+    const x = R() * 1600;
+    const y = GROUND + 6;
+    return `M${r1(x)} ${y}c${r1((R() - 0.5) * 20)} ${r1(10 + R() * 10)} ${r1((R() - 0.5) * 30)} ${r1(18 + R() * 14)} ${r1((R() - 0.5) * 24)} ${r1(30 + R() * 20)}`;
+  });
+})();
+
+const SETTLE = Array.from({ length: 10 }, (_, i) => ({ x: 985 + ((i * 41) % 200), y: 572 + ((i * 17) % 30) }));
+const BUBBLES = Array.from({ length: 8 }, (_, i) => ({ x: 990 + ((i * 53) % 190), y: 642 + ((i * 7) % 10), r: 1.6 + (i % 3) * 0.8 }));
+const DRIPS = Array.from({ length: 14 }, (_, i) => ({ x: 1322 + ((i * 97) % 262), y: 612 + (i % 3) * 4 }));
+const HOLES = Array.from({ length: 14 }, (_, i) => 1326 + i * 19);
+
+// PVC pipe drawn as a cut-away: wall, water channel, moving water
+function Pipe({ d, w = 16 }: { d: string; w?: number }) {
+  return (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} stroke="#8d958f" strokeWidth={w + 3} />
+      <path d={d} stroke="#eef0ec" strokeWidth={w} />
+      <path d={d} stroke="#5f8189" strokeWidth={w * 0.5} />
+      <path d={d} stroke="#d6ecf1" strokeWidth={w * 0.2} strokeDasharray="3 14" className="s-flow" />
+    </g>
+  );
+}
+
 export default function SepticScene({
   id,
   className = "",
   preserve = "xMidYMax slice",
-  labels = true,
-  sky = true,
+  labels = false,
 }: {
   id: string;
   className?: string;
@@ -24,192 +120,296 @@ export default function SepticScene({
   const g = (n: string) => `${id}-${n}`;
   const url = (n: string) => `url(#${g(n)})`;
 
-  const stars = Array.from({ length: 46 }, (_, i) => {
-    // deterministic pseudo-random so server and client render the same thing
-    const x = (i * 337.7) % 1600;
-    const y = (i * 97.3) % 330;
-    const r = ((i * 13) % 10) / 10 + 0.4;
-    return { x, y, r, o: 0.15 + ((i * 7) % 10) / 22 };
-  });
-
-  const gravel = Array.from({ length: 90 }, (_, i) => {
-    const lane = i % 3;
-    const y = [620, 700, 780][lane] + (((i * 31) % 26) - 13);
-    const x = 1322 + ((i * 53) % 262);
-    return { x, y, r: 1.4 + ((i * 17) % 10) / 6 };
-  });
-
-  const drips = Array.from({ length: 18 }, (_, i) => ({
-    x: 1335 + ((i * 47) % 245),
-    y: [632, 712, 792][i % 3],
-  }));
-
   return (
     <svg
       viewBox="0 0 1600 900"
       preserveAspectRatio={preserve}
       className={className}
       role="img"
-      aria-label="Illustration of a home septic system: house, septic tank, distribution box and drain field"
+      aria-label="Cut-away illustration of a home septic system: house, septic tank, distribution box and drain field"
     >
       <defs>
         <linearGradient id={g("sky")} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#d9e6ea" />
+          <stop offset="0" stopColor="#c9dde6" />
+          <stop offset="0.6" stopColor="#e7eee9" />
           <stop offset="1" stopColor="#f6f1e7" />
         </linearGradient>
-        <radialGradient id={g("dusk")} cx="0.78" cy="0.53" r="0.45">
-          <stop offset="0" stopColor="#ffd9a8" stopOpacity="0.55" />
-          <stop offset="0.45" stopColor="#ffd9a8" stopOpacity="0.15" />
-          <stop offset="1" stopColor="#ffd9a8" stopOpacity="0" />
+        <radialGradient id={g("sun")} cx="0.8" cy="0.18" r="0.45">
+          <stop offset="0" stopColor="#fff3d6" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#fff3d6" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id={g("soil")} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#d8bf9c" />
-          <stop offset="1" stopColor="#b08f6b" />
+        <radialGradient id={g("cloud")}>
+          <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
+          <stop offset="0.6" stopColor="#fff" stopOpacity="0.6" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={g("hill1")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#b8c9b4" />
+          <stop offset="1" stopColor="#a9bca4" />
         </linearGradient>
-        <linearGradient id={g("tank")} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f4f5f1" />
-          <stop offset="1" stopColor="#d3d9d2" />
+        <linearGradient id={g("hill2")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#9cb397" />
+          <stop offset="1" stopColor="#8aa585" />
         </linearGradient>
-        <linearGradient id={g("liquid")} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#7fa7a0" stopOpacity="0.45" />
-          <stop offset="1" stopColor="#7fa7a0" stopOpacity="0.15" />
+        <radialGradient id={g("leaf")} cx="0.35" cy="0.3" r="0.75">
+          <stop offset="0" stopColor="#8fae78" />
+          <stop offset="0.6" stopColor="#5f8a55" />
+          <stop offset="1" stopColor="#456a40" />
+        </radialGradient>
+        <linearGradient id={g("lawn")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7fa35a" />
+          <stop offset="1" stopColor="#5d8443" />
         </linearGradient>
-        <linearGradient id={g("scan")} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#d9692b" stopOpacity="0" />
-          <stop offset="0.85" stopColor="#d9692b" stopOpacity="0.18" />
-          <stop offset="1" stopColor="#ffd9a8" stopOpacity="0.9" />
+
+        {/* Soil horizons */}
+        <linearGradient id={g("topsoil")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#6e5238" />
+          <stop offset="1" stopColor="#7d5f42" />
         </linearGradient>
-        <filter id={g("glow")} x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="4" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
+        <linearGradient id={g("subsoil")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#b48a5e" />
+          <stop offset="1" stopColor="#c29a6c" />
+        </linearGradient>
+        <linearGradient id={g("deep")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#d1b083" />
+          <stop offset="1" stopColor="#dcc097" />
+        </linearGradient>
+        <pattern id={g("specks")} width="64" height="48" patternUnits="userSpaceOnUse">
+          <circle cx="6" cy="9" r="1.3" fill="#4a3624" opacity="0.35" />
+          <circle cx="27" cy="4" r="0.9" fill="#fff4dc" opacity="0.35" />
+          <circle cx="44" cy="17" r="1.6" fill="#4a3624" opacity="0.25" />
+          <circle cx="15" cy="30" r="1" fill="#fff4dc" opacity="0.3" />
+          <circle cx="56" cy="38" r="1.2" fill="#4a3624" opacity="0.3" />
+          <circle cx="34" cy="41" r="0.8" fill="#4a3624" opacity="0.4" />
+          <circle cx="60" cy="6" r="0.7" fill="#fff4dc" opacity="0.4" />
+          <ellipse cx="22" cy="20" rx="2.2" ry="1.3" fill="#8a7259" opacity="0.35" />
+        </pattern>
+        <radialGradient id={g("rock")} cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0" stopColor="#d9d2c6" />
+          <stop offset="0.7" stopColor="#a1988a" />
+          <stop offset="1" stopColor="#7d7467" />
+        </radialGradient>
+        <linearGradient id={g("backfill")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#c7a47a" />
+          <stop offset="1" stopColor="#bd9a70" />
+        </linearGradient>
+        <radialGradient id={g("damp")} cx="0.5" cy="0.2" r="0.7">
+          <stop offset="0" stopColor="#6d5236" stopOpacity="0.45" />
+          <stop offset="1" stopColor="#6d5236" stopOpacity="0" />
+        </radialGradient>
+
+        {/* Concrete + liquids */}
+        <linearGradient id={g("concrete")} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#d4d6d1" />
+          <stop offset="1" stopColor="#a9aca6" />
+        </linearGradient>
+        <pattern id={g("pores")} width="30" height="30" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="6" r="0.9" fill="#7d807a" opacity="0.5" />
+          <circle cx="19" cy="13" r="0.7" fill="#7d807a" opacity="0.45" />
+          <circle cx="11" cy="24" r="1.1" fill="#7d807a" opacity="0.35" />
+          <circle cx="26" cy="27" r="0.6" fill="#fff" opacity="0.5" />
+        </pattern>
+        <linearGradient id={g("effluent")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#9fb3a3" />
+          <stop offset="1" stopColor="#7f9786" />
+        </linearGradient>
+        <linearGradient id={g("sludge")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#6b5640" />
+          <stop offset="1" stopColor="#4a3b2b" />
+        </linearGradient>
+        <linearGradient id={g("scum")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#c9b48c" />
+          <stop offset="1" stopColor="#a99168" />
+        </linearGradient>
+        <pattern id={g("gravel")} width="28" height="20" patternUnits="userSpaceOnUse">
+          <rect width="28" height="20" fill="#9c9387" />
+          <ellipse cx="6" cy="5" rx="5" ry="3.6" fill="#cfc8bc" />
+          <ellipse cx="19" cy="6" rx="6" ry="4" fill="#b8b0a3" />
+          <ellipse cx="12" cy="15" rx="5.5" ry="3.8" fill="#d9d3c8" />
+          <ellipse cx="25" cy="16" rx="4" ry="3.2" fill="#aea597" />
+          <ellipse cx="1" cy="15" rx="3" ry="2.6" fill="#c3bbaf" />
+        </pattern>
+
+        {/* House */}
+        <pattern id={g("siding")} width="8" height="9" patternUnits="userSpaceOnUse">
+          <rect width="8" height="9" fill="#f4f0e6" />
+          <rect y="7.6" width="8" height="1.4" fill="#d9d2c3" />
+        </pattern>
+        <pattern id={g("shingles")} width="22" height="12" patternUnits="userSpaceOnUse">
+          <rect width="22" height="12" fill="#5d6460" />
+          <path d="M0 11.5h22M11 0v6M0 6h22M5.5 6v6M16.5 6v6" stroke="#474d4a" strokeWidth="1.2" />
+        </pattern>
+        <pattern id={g("brick")} width="12" height="8" patternUnits="userSpaceOnUse">
+          <rect width="12" height="8" fill="#a65f46" />
+          <path d="M0 3.6h12M0 7.6h12M6 0v3.6M0 3.6v4M12 3.6v4" stroke="#d7c3b3" strokeWidth="0.8" />
+        </pattern>
+        <linearGradient id={g("glass")} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#dbe8ee" />
+          <stop offset="0.45" stopColor="#a9c1cc" />
+          <stop offset="1" stopColor="#6f8f9c" />
+        </linearGradient>
+        <linearGradient id={g("roofShade")} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#000" stopOpacity="0" />
+          <stop offset="1" stopColor="#000" stopOpacity="0.18" />
+        </linearGradient>
         <clipPath id={g("under")}>
-          <rect x="0" y="470" width="1600" height="430" />
+          <rect x="0" y={GROUND} width="1600" height={900 - GROUND} />
         </clipPath>
       </defs>
 
       <g className="s-cam">
-        {/* Sky */}
-        {sky && <rect width="1600" height="900" fill={url("sky")} />}
-        {sky && <rect width="1600" height="900" fill={url("dusk")} />}
-        <g className="s-stars" opacity="0">
-          {stars.map((s, i) => (
-            <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#fff" opacity={s.o} />
-          ))}
-        </g>
+        {/* Sky, sun haze, clouds */}
+        <rect width="1600" height="900" fill={url("sky")} />
+        <rect width="1600" height="900" fill={url("sun")} />
+        {[
+          [220, 120, 1],
+          [700, 80, 0.8],
+          [1150, 150, 1.1],
+          [1450, 95, 0.7],
+        ].map(([x, y, s], i) => (
+          <g key={i} className="s-cloud" opacity="0.85">
+            <ellipse cx={x} cy={y} rx={90 * s} ry={22 * s} fill={url("cloud")} />
+            <ellipse cx={x - 35 * s} cy={y - 10 * s} rx={45 * s} ry={24 * s} fill={url("cloud")} />
+            <ellipse cx={x + 30 * s} cy={y - 14 * s} rx={55 * s} ry={28 * s} fill={url("cloud")} />
+          </g>
+        ))}
 
-        {/* Tree line */}
-        <path
-          className="s-trees"
-          fill="#9db59f"
-          d="M0 470V430l30-18 22 10 28-34 26 26 30-12 24 20 34-40 30 36 26-14 30 22 40-30 30 24 34-8 28 20 36-44 30 40 28-10 30 16 40-26 30 22 26-6 34 18 30-28 28 24 40-14 26 12 34-36 30 34 30-8 28 14 34-30 32 28 30-10 30 14 36-46 28 40 30-6 32 16 30-24 34 22 30-12 28 18 36-36 30 34 28-8 30 12 34-28 30 30 30-14 30 20V470Z"
-        />
-        <path
-          fill="#7c9a80"
-          d="M0 470v-22l40-10 40 14 50-18 60 16 50-12 70 14 60-10 70 18 60-14 70 12 60-10 80 16 70-14 60 12 80-10 60 14 70-12 60 16 70-12 60 10 70-14 70 16v14Z"
-        />
+        {/* Distant hills */}
+        <path d="M0 430 120 392 260 410 410 372 560 404 720 380 880 400 1040 366 1200 398 1360 376 1500 394 1600 382V470H0Z" fill={url("hill1")} />
+        <path d="M0 452 160 424 330 442 500 418 680 440 860 426 1020 446 1190 422 1380 440 1600 424V470H0Z" fill={url("hill2")} />
+
+        {/* Trees: far row first, then near row */}
+        {[...TREES.filter((t) => t.far), ...TREES.filter((t) => !t.far)].map((t, i) => (
+          <image key={i} href={t.src} x={t.x} y={t.y} width={t.w} height={t.h} opacity={t.far ? 0.8 : 1} preserveAspectRatio="xMidYMax meet" />
+        ))}
 
         {/* House */}
         <g className="s-part-house">
-          <path d="M640 368 770 282l130 86" fill="#fffdf8" stroke="#16352b" strokeWidth="2" className="s-draw" />
-          <rect x="660" y="362" width="220" height="108" fill="#fffdf8" stroke="#16352b" strokeWidth="2" className="s-draw" />
-          <rect x="840" y="300" width="20" height="40" fill="#fffdf8" stroke="#16352b" strokeWidth="2" className="s-draw" />
-          <rect x="690" y="390" width="42" height="36" rx="2" fill="#f3d9a6" className="s-window" />
-          <path d="M711 390v36M690 408h42" stroke="#16352b" strokeWidth="3" />
-          <rect x="800" y="405" width="36" height="65" rx="2" fill="#24493c" stroke="#16352b" strokeWidth="2" />
+          <rect x="840" y="296" width="24" height="52" fill={url("brick")} />
+          <rect x="836" y="292" width="32" height="7" fill="#8d4d38" />
+          <rect x="660" y="364" width="220" height="104" fill={url("siding")} />
+          <rect x="660" y="364" width="220" height="104" fill="none" stroke="#c7bfae" strokeWidth="1.5" />
+          <path d="M624 372 770 276l146 96Z" fill={url("shingles")} />
+          <path d="M624 372 770 276l146 96Z" fill={url("roofShade")} />
+          <path d="M620 374 770 274l150 100" fill="none" stroke="#f4f0e6" strokeWidth="5" strokeLinejoin="round" />
+          <rect x="656" y="372" width="228" height="6" fill="#000" opacity="0.08" />
+          {/* window */}
+          <rect x="686" y="390" width="50" height="42" rx="2" fill="#fffdf8" stroke="#c7bfae" />
+          <rect x="691" y="395" width="40" height="32" fill={url("glass")} />
+          <path d="M711 395v32M691 411h40" stroke="#fffdf8" strokeWidth="3" />
+          <path d="M693 425 715 397" stroke="#fff" strokeOpacity="0.45" strokeWidth="4" />
+          <rect x="682" y="432" width="58" height="5" fill="#e6dfd0" />
+          <rect x="680" y="390" width="7" height="42" fill="#24493c" />
+          <rect x="735" y="390" width="7" height="42" fill="#24493c" />
+          {/* door */}
+          <rect x="796" y="400" width="42" height="68" fill="#fffdf8" />
+          <rect x="800" y="404" width="34" height="64" fill="#24493c" />
+          <rect x="805" y="410" width="11" height="22" rx="1" fill="#1b3a2f" />
+          <rect x="818" y="410" width="11" height="22" rx="1" fill="#1b3a2f" />
+          <rect x="805" y="438" width="24" height="24" rx="1" fill="#1b3a2f" />
+          <circle cx="829" cy="440" r="2" fill="#d8b46a" />
+          <rect x="790" y="466" width="54" height="5" fill="#cfcac0" />
+          <rect x="656" y="462" width="228" height="8" fill="#bdb9b0" />
+          {/* shrubs */}
+          {[[668, 458, 16], [690, 462, 12], [858, 458, 15], [876, 463, 11], [764, 460, 13]].map(([x, y, r], i) => (
+            <circle key={i} cx={x} cy={y} r={r} fill={url("leaf")} />
+          ))}
         </g>
 
-        {/* Ground */}
-        <rect x="0" y="470" width="1600" height="430" fill={url("soil")} />
-        <g clipPath={url("under")} stroke="#8a6a4a" strokeOpacity="0.45" fill="none">
-          <path d="M0 560c200-18 380 22 600 0s420-26 620 0 300 10 380 0" />
-          <path d="M0 690c220 20 400-14 620 6s420 18 640-6 260-8 340 0" strokeDasharray="2 8" />
-          <path d="M0 820c260-16 460 14 700 0s500-18 900 4" />
+        {/* Underground: soil horizons */}
+        <g clipPath={url("under")}>
+          <rect x="0" y={GROUND} width="1600" height={900 - GROUND} fill={url("deep")} />
+          <path d={`${wavy(560, 10, 3)}V900H0Z`} fill={url("subsoil")} />
+          <path d={`${wavy(760, 14, 5)}V900H0Z`} fill={url("deep")} />
+          <path d={`M0 ${GROUND}H1600V${GROUND + 42}C1300 ${GROUND + 52} 1000 ${GROUND + 30} 700 ${GROUND + 44}S200 ${GROUND + 36} 0 ${GROUND + 46}Z`} fill={url("topsoil")} />
+          {/* backfill around the tank and trench */}
+          <path d={`M926 ${GROUND + 30}L942 712H1218L1234 ${GROUND + 30}Z`} fill={url("backfill")} opacity="0.9" />
+          <rect x="0" y={GROUND} width="1600" height={900 - GROUND} fill={url("specks")} />
+          <g fill="none" stroke="#4a3624" strokeOpacity="0.35" strokeWidth="1.2" strokeLinecap="round">
+            {ROOTS.map((d, i) => (
+              <path key={i} d={d} />
+            ))}
+          </g>
+          {ROCKS.map((k, i) => (
+            <ellipse key={i} cx={k.x} cy={k.y} rx={k.rx} ry={k.ry} transform={`rotate(${k.a} ${k.x} ${k.y})`} fill={url("rock")} opacity="0.9" />
+          ))}
+          <rect x="1290" y="600" width="320" height="240" fill={url("damp")} />
         </g>
-        <path d="M0 470h1600" stroke="#6f8a73" strokeWidth="5" />
-        <path d="M0 470h1600" stroke="#9fb36b" strokeWidth="2" strokeOpacity="0.8" />
 
-        {/* Inlet pipe */}
+        {/* Lawn edge */}
+        <rect x="0" y={GROUND - 2} width="1600" height="8" fill={url("lawn")} />
+        <path d={grassPath()} fill="#6f9a4e" />
+
+        {/* Inlet: house to tank */}
         <g className="s-part-inlet">
-          <path d="M850 470v30q0 10 10 13l100 22" stroke="#7d8a84" strokeWidth="14" fill="none" strokeLinecap="round" className="s-draw" />
-          <path d="M850 470v30q0 10 10 13l100 22" stroke="#d9692b" strokeWidth="3" fill="none" strokeDasharray="10 14" className="s-flow" filter={url("glow")} />
+          <Pipe d="M850 476v22q0 12 12 15l96 24" />
         </g>
 
         {/* Tank */}
         <g className="s-part-tank">
-          <rect x="990" y="466" width="40" height="52" fill="#e4e8e2" stroke="#16352b" strokeWidth="2" className="s-draw" />
-          <rect x="1140" y="466" width="40" height="52" fill="#e4e8e2" stroke="#16352b" strokeWidth="2" className="s-draw" />
-          <rect x="980" y="461" width="60" height="9" rx="2" fill="#16352b" className="s-lid" />
-          <rect x="1130" y="461" width="60" height="9" rx="2" fill="#16352b" className="s-lid" />
-          <rect x="960" y="515" width="240" height="175" rx="26" fill={url("tank")} stroke="#16352b" strokeWidth="2.5" className="s-draw" />
-          <rect x="964" y="560" width="232" height="126" rx="22" fill={url("liquid")} className="s-liquid" />
-          <path d="M970 560h220" stroke="#d9692b" strokeOpacity="0.55" strokeWidth="1.5" strokeDasharray="6 6" className="s-flow-slow" />
-          <path d="M1110 545v145" stroke="#16352b" strokeWidth="2" strokeOpacity="0.7" />
-          <path d="M972 662c30-8 60 6 90-2s30 6 46 4" stroke="#8a6a4a" strokeWidth="10" strokeLinecap="round" fill="none" opacity="0.8" />
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <circle key={i} cx={990 + i * 20} cy={640} r={2 + (i % 3)} fill="#d9692b" opacity="0.6" className="s-bubble" />
+          {/* risers + lids */}
+          {[992, 1142].map((x) => (
+            <g key={x}>
+              <rect x={x} y="466" width="36" height="46" fill={url("concrete")} />
+              <rect x={x} y="466" width="36" height="46" fill={url("pores")} />
+              <rect x={x - 6} y="459" width="48" height="9" rx="3" fill="#2f5d3a" />
+              <rect x={x - 6} y="459" width="48" height="3" rx="1.5" fill="#4f7d58" />
+            </g>
           ))}
+          {/* shell */}
+          <rect x="948" y="506" width="264" height="16" rx="3" fill={url("concrete")} />
+          <rect x="954" y="514" width="252" height="184" rx="16" fill={url("concrete")} />
+          <rect x="954" y="514" width="252" height="184" rx="16" fill={url("pores")} />
+          <rect x="968" y="526" width="224" height="158" rx="8" fill="#eef0ea" />
+          {/* contents: air gap, scum, effluent, sludge */}
+          <rect x="968" y="556" width="224" height="128" rx="8" fill={url("effluent")} />
+          <rect x="968" y="556" width="224" height="11" fill={url("scum")} />
+          <path d="M968 561c18-4 30 4 48 0s32 4 50 0 30 4 46 0 34 4 50 0 24 3 30 1" stroke="#e1d2b2" strokeWidth="2" fill="none" />
+          <path d="M970 556h220" stroke="#f3f6f1" strokeWidth="1.6" strokeDasharray="10 6" className="s-ripple" />
+          <path d="M968 640c22-8 44 6 66-2s36 7 60 1 40-8 54 0 30 6 44 1V684H968Z" fill={url("sludge")} />
+          {SETTLE.map((p, i) => (
+            <circle key={i} cx={p.x} cy={p.y} r="2" fill="#6b5640" opacity="0" className="s-settle" />
+          ))}
+          {BUBBLES.map((b, i) => (
+            <circle key={i} cx={b.x} cy={b.y} r={b.r} fill="none" stroke="#e8efe9" strokeWidth="1" opacity="0" className="s-bubble" />
+          ))}
+          {/* baffle wall with transfer opening */}
+          <rect x="1098" y="526" width="9" height="88" fill={url("concrete")} />
+          <rect x="1098" y="636" width="9" height="48" fill={url("concrete")} />
+          {/* inlet + outlet tees */}
+          <path d="M978 535v44M1182 548v40" stroke="#eef0ec" strokeWidth="8" strokeLinecap="round" />
+          <path d="M978 535v44M1182 548v40" stroke="#8d958f" strokeWidth="1.5" fill="none" />
         </g>
 
         {/* Outlet + distribution box */}
         <g className="s-part-dbox">
-          <path d="M1200 556h50" stroke="#7d8a84" strokeWidth="12" strokeLinecap="round" className="s-draw" />
-          <path d="M1200 556h50" stroke="#d9692b" strokeWidth="3" strokeDasharray="10 14" className="s-flow" filter={url("glow")} />
-          <rect x="1250" y="538" width="44" height="40" rx="5" fill="#e4e8e2" stroke="#16352b" strokeWidth="2" className="s-draw" />
-          <path d="M1294 558h16v222" stroke="#7d8a84" strokeWidth="10" fill="none" strokeLinecap="round" className="s-draw" />
-          <path d="M1294 558h16v222" stroke="#d9692b" strokeWidth="2.5" fill="none" strokeDasharray="8 14" className="s-flow" filter={url("glow")} />
+          <Pipe d="M1206 556h46" w={14} />
+          <rect x="1244" y="530" width="58" height="9" rx="2" fill="#9a9d97" />
+          <rect x="1250" y="537" width="46" height="46" rx="3" fill={url("concrete")} />
+          <rect x="1255" y="542" width="36" height="36" fill="#eef0ea" />
+          <rect x="1255" y="562" width="36" height="16" fill={url("effluent")} />
+          <Pipe d="M1296 570h12q8 0 8 8v26" w={12} />
         </g>
 
-        {/* Drain field */}
+        {/* Drain field trench */}
         <g className="s-part-field">
-          {[620, 700, 780].map((y) => (
-            <rect key={y} x="1316" y={y - 18} width="274" height="36" rx="6" fill="#c9b8a0" opacity="0.9" />
+          <rect x="1300" y="576" width="300" height="58" fill={url("gravel")} />
+          <path d="M1300 576h300" stroke="#e4ddcd" strokeWidth="3" />
+          <Pipe d="M1308 604H1600" w={14} />
+          {HOLES.map((x) => (
+            <circle key={x} cx={x} cy="611" r="1.8" fill="#3f5a60" />
           ))}
-          {gravel.map((p, i) => (
-            <circle key={i} cx={p.x} cy={p.y} r={p.r} fill="#8d7b66" opacity="0.8" />
-          ))}
-          {[620, 700, 780].map((y) => (
-            <g key={y}>
-              <path d={`M1310 ${y}H1588`} stroke="#7d8a84" strokeWidth="8" strokeLinecap="round" className="s-draw" />
-              <path d={`M1310 ${y}H1588`} stroke="#d9692b" strokeWidth="2.5" strokeDasharray="8 14" className="s-flow" filter={url("glow")} />
-            </g>
-          ))}
-          {drips.map((d, i) => (
-            <circle key={i} cx={d.x} cy={d.y} r="2.2" fill="#d9692b" className="s-drip" opacity="0" />
+          {DRIPS.map((d, i) => (
+            <path key={i} d={`M${d.x} ${d.y}q2 4 0 6q-2-2 0-6Z`} fill="#7fa9b8" className="s-drip" opacity="0" />
           ))}
         </g>
 
-        {/* Scan beam */}
-        <g clipPath={url("under")}>
-          <rect className="s-scan" x="-160" y="470" width="160" height="430" fill={url("scan")} opacity="0" />
-        </g>
-
-        {/* HUD labels */}
         {labels && (
-          <g fontFamily="var(--font-barlow-condensed), sans-serif" fontWeight="700" letterSpacing="2" fontSize="15" fill="#d7dbe0">
-            <g className="s-label">
-              <path d="M905 524 880 590h-60" stroke="#e07a3a" strokeWidth="1.5" fill="none" />
-              <circle cx="905" cy="524" r="4" fill="#e07a3a" />
-              <text x="700" y="595">01 · INLET</text>
-            </g>
-            <g className="s-label">
-              <path d="M1080 700v50h-40" stroke="#e07a3a" strokeWidth="1.5" fill="none" />
-              <circle cx="1080" cy="700" r="4" fill="#e07a3a" />
-              <text x="900" y="755">02 · SEPTIC TANK</text>
-            </g>
-            <g className="s-label">
-              <path d="M1272 538v-40h40" stroke="#e07a3a" strokeWidth="1.5" fill="none" />
-              <circle cx="1272" cy="538" r="4" fill="#e07a3a" />
-              <text x="1318" y="503">03 · D-BOX</text>
-            </g>
-            <g className="s-label">
-              <path d="M1450 800v40h-60" stroke="#e07a3a" strokeWidth="1.5" fill="none" />
-              <circle cx="1450" cy="800" r="4" fill="#e07a3a" />
-              <text x="1232" y="845">04 · DRAIN FIELD</text>
-            </g>
+          <g fontFamily="var(--font-barlow-condensed), sans-serif" fontWeight="700" letterSpacing="2" fontSize="15" fill="#14221c">
+            <text x="700" y="595">01 · INLET</text>
+            <text x="1000" y="755">02 · SEPTIC TANK</text>
+            <text x="1240" y="515">03 · D-BOX</text>
+            <text x="1380" y="680">04 · DRAIN FIELD</text>
           </g>
         )}
       </g>

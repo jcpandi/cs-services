@@ -32,7 +32,7 @@ const STEPS = [
     title: "Pumps keep it moving",
     body: "Where gravity can't do the job, pumps, lift stations or an aerobic unit push and treat the water before it moves on.",
     services: ["Pumps & Lift Stations", "Aerobic Systems"],
-    focus: { x: 1290, y: 600, s: 2.3 },
+    focus: { x: 1270, y: 575, s: 2.3 },
     part: ".s-part-dbox",
   },
   {
@@ -40,7 +40,7 @@ const STEPS = [
     title: "The drain field finishes the job",
     body: "Treated water spreads through gravel trenches and filters back into the soil. A soggy, smelly yard means it needs attention.",
     services: ["Drain Fields"],
-    focus: { x: 1450, y: 700, s: 1.9 },
+    focus: { x: 1450, y: 630, s: 1.9 },
     part: ".s-part-field",
   },
 ];
@@ -55,12 +55,24 @@ export default function HowItWorks() {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.to(".how-scene .s-flow", { strokeDashoffset: -240, duration: 5, ease: "none", repeat: -1 });
+        gsap.to(".how-scene .s-flow", { strokeDashoffset: -170, duration: 3, ease: "none", repeat: -1 });
+        gsap.to(".how-scene .s-ripple", { strokeDashoffset: -32, duration: 2.4, ease: "none", repeat: -1 });
         gsap.fromTo(
           ".how-scene .s-drip",
-          { y: 0, opacity: 0.9 },
-          { y: 46, opacity: 0, duration: 2.2, ease: "power1.in", stagger: { each: 0.25, repeat: -1 } }
+          { y: 0, opacity: 0 },
+          { keyframes: [{ opacity: 0.9, duration: 0.3 }, { y: 34, opacity: 0, duration: 1.6, ease: "power2.in" }], stagger: { each: 0.3, repeat: -1 } }
         );
+        gsap.fromTo(
+          ".how-scene .s-settle",
+          { y: 0, opacity: 0 },
+          { keyframes: [{ opacity: 0.8, duration: 0.6 }, { y: 62, opacity: 0, duration: 4.4, ease: "sine.in" }], stagger: { each: 0.55, repeat: -1 } }
+        );
+        gsap.fromTo(
+          ".how-scene .s-bubble",
+          { y: 0, opacity: 0 },
+          { keyframes: [{ opacity: 0.9, duration: 0.4 }, { y: -78, opacity: 0, duration: 2.8, ease: "sine.out" }], stagger: { each: 0.7, repeat: -1 } }
+        );
+        gsap.to(".how-scene .s-cloud", { x: 70, duration: 28, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: 3 });
       });
 
       mm.add({ motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width: 1024px)" }, (ctx) => {
