@@ -62,6 +62,29 @@ export default function HowItWorksPhotos() {
       const mm = gsap.matchMedia();
       const bar = root.current!.querySelector<HTMLElement>(".hp-bar")!;
 
+      // Intro: heading, photo and steps ease in the first time the section comes into view.
+      mm.add({ motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width: 1024px)" }, (ctx) => {
+        const { motion, desktop } = ctx.conditions as { motion: boolean; desktop: boolean };
+        if (!motion) return;
+        const r = desktop ? 28 : 0;
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: { trigger: root.current, start: "top 72%", once: true },
+        });
+        tl.from(".hp-in-eyebrow", { x: -30, autoAlpha: 0, duration: 0.6 })
+          .from(".hp-in-line", { yPercent: 60, autoAlpha: 0, skewY: 4, duration: 0.9, stagger: 0.14 }, "-=0.35")
+          .fromTo(
+            ".hp-in-frame",
+            { clipPath: `inset(14% 12% 14% 12% round ${r}px)` },
+            { clipPath: `inset(0% 0% 0% 0% round ${r}px)`, duration: 1.3, ease: "expo.out", clearProps: "clipPath" },
+            0.15
+          )
+          .from(".hp-in-zoom", { scale: 1.25, duration: 1.6, ease: "expo.out", clearProps: "transform" }, 0.15)
+          .from(".hp-in-rail", { scaleY: 0, duration: 0.9, ease: "power2.inOut" }, 0.55)
+          .from(".hp-in-step", { x: -36, autoAlpha: 0, duration: 0.7, stagger: 0.12 }, 0.6)
+          .from(".hp-in-cap", { y: 24, autoAlpha: 0, duration: 0.7 }, 0.95);
+      });
+
       // Desktop: pin the whole section and step through the four points.
       mm.add("(min-width: 1024px)", () => {
         const last = STEPS.length - 1;
@@ -120,16 +143,17 @@ export default function HowItWorksPhotos() {
         <div className="mx-auto grid w-full max-w-7xl gap-x-14 px-5 pb-20 pt-20 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:px-6 lg:pb-0 lg:pt-20">
           {/* Heading */}
           <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-hi-2">How a septic system works</p>
+            <p className="hp-in-eyebrow mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-hi-2">How a septic system works</p>
             <h2 className="font-display text-forest text-5xl font-extrabold uppercase italic leading-[0.88] sm:text-6xl lg:text-[4.25rem]">
-              Out of sight.{" "}
-              <span className="text-forest/35">Never out of mind.</span>
+              <span className="hp-in-line inline-block">Out of sight.</span>{" "}
+              <span className="hp-in-line inline-block text-forest/35">Never out of mind.</span>
             </h2>
           </div>
 
           {/* Photo (sticky on mobile, pinned with the section on desktop) */}
           <div className="sticky top-[68px] z-10 -mx-5 mt-8 self-start sm:-mx-8 lg:static lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:mt-0">
-            <div className="relative h-[36svh] overflow-hidden bg-forest/10 shadow-[0_30px_60px_-35px_rgba(20,34,28,0.55)] sm:h-[44svh] lg:h-[min(76svh,700px)] lg:rounded-[28px]">
+            <div className="hp-in-frame relative h-[36svh] overflow-hidden bg-forest/10 shadow-[0_30px_60px_-35px_rgba(20,34,28,0.55)] sm:h-[44svh] lg:h-[min(76svh,700px)] lg:rounded-[28px]">
+              <div className="hp-in-zoom absolute inset-0">
               {STEPS.map((s, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -143,8 +167,9 @@ export default function HowItWorksPhotos() {
                   }`}
                 />
               ))}
+              </div>
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-forest/75 to-transparent" />
-              <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-4 text-white lg:bottom-7 lg:left-8 lg:right-8">
+              <div className="hp-in-cap absolute bottom-4 left-5 right-5 flex items-end justify-between gap-4 text-white lg:bottom-7 lg:left-8 lg:right-8">
                 <div className="min-w-0">
                   <span className="block font-display text-5xl font-extrabold italic leading-none text-hi lg:text-7xl">{STEPS[active].n}</span>
                   <span className="mt-1 block truncate font-display text-xl font-bold uppercase italic tracking-wide lg:text-2xl">{STEPS[active].title}</span>
@@ -160,16 +185,17 @@ export default function HowItWorksPhotos() {
           <div className="relative mt-8 lg:col-start-1 lg:row-start-2 lg:self-start lg:mt-8">
             <ol className="hp-list relative space-y-2 pl-9 lg:space-y-1">
               {/* progress rail */}
-              <span className="absolute bottom-3 left-[5px] top-3 w-px bg-ink/10" aria-hidden />
+              <span className="hp-in-rail absolute bottom-3 left-[5px] top-3 w-px origin-top bg-ink/10" aria-hidden />
               <span className="hp-bar absolute bottom-3 left-[5px] top-3 w-px origin-top bg-hi" aria-hidden />
               {STEPS.map((s, i) => {
                 const on = i === active;
                 return (
                   <li
                     key={s.n}
-                    className={`hp-step relative rounded-2xl py-4 transition-opacity duration-500 motion-reduce:transition-none lg:py-3 ${on ? "opacity-100" : "opacity-40"}`}
+                    className={`hp-step relative rounded-2xl transition-opacity duration-500 motion-reduce:transition-none ${on ? "opacity-100" : "opacity-40"}`}
                     aria-current={on ? "step" : undefined}
                   >
+                    <div className="hp-in-step relative py-4 lg:py-3">
                     <span
                       className={`absolute -left-9 top-[1.35rem] h-3 w-3 rounded-full transition-[background-color,transform] duration-300 lg:top-[1.3rem] ${
                         on ? "scale-[1.3] bg-hi" : "bg-ink/20"
@@ -199,6 +225,7 @@ export default function HowItWorksPhotos() {
                           ))}
                         </div>
                       </div>
+                    </div>
                     </div>
                   </li>
                 );
