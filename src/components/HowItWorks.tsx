@@ -121,47 +121,47 @@ export default function HowItWorks() {
   );
 
   return (
-    <section id="how" data-scroll-offset="0" ref={root} className="relative bg-forest-2 text-white">
+    <section id="how" data-scroll-offset="0" ref={root} className="relative bg-cream text-ink">
       {/* Pinned cinematic walkthrough (all screen sizes) */}
       <div className="how-pin relative hidden h-[100svh] overflow-hidden motion-safe:block">
         <div className="how-scene absolute inset-x-0 top-0 h-[58%] lg:inset-0 lg:h-full">
           <SepticScene id="how" className="h-full w-full" preserve="xMidYMid slice" labels={false} />
         </div>
-        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r lg:block from-forest-2 via-forest-2/70 to-transparent" style={{ maskImage: "linear-gradient(to right, #000 25%, transparent 60%)" }} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-forest-2 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-forest-2 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 top-[38%] h-[21%] bg-gradient-to-b from-transparent to-forest-2 lg:hidden" />
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r lg:block from-cream via-cream/90 to-transparent" style={{ maskImage: "linear-gradient(to right, #000 35%, transparent 66%)" }} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-cream to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-cream to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-[38%] h-[21%] bg-gradient-to-b from-transparent to-cream lg:hidden" />
 
         <div className="relative mx-auto flex h-full max-w-7xl items-end px-5 pb-28 sm:px-8 lg:items-center lg:px-6 lg:pb-0">
           {/* progress rail */}
           <div className="absolute left-6 top-1/2 hidden h-64 lg:flex -translate-y-1/2 flex-col items-center justify-between">
-            <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/10" />
-            <div className="how-bar absolute top-0 left-[5.5px] h-full w-px origin-top bg-flow" />
+            <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-ink/10" />
+            <div className="how-bar absolute top-0 left-[5.5px] h-full w-px origin-top bg-hi" />
             {STEPS.map((_, i) => (
-              <span key={i} className={`how-dot-${i} relative h-3 w-3 rounded-full bg-white/25`} />
+              <span key={i} className={`how-dot-${i} relative h-3 w-3 rounded-full bg-ink/20`} />
             ))}
           </div>
 
           <div className="relative h-[38svh] w-full max-w-lg lg:ml-14 lg:h-[420px]">
             <div className="how-intro absolute inset-0 flex flex-col justify-end lg:justify-center">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-flow lg:text-base">How a septic system works</p>
-              <h2 className="font-display text-5xl font-extrabold uppercase italic leading-[0.88] sm:text-6xl lg:text-7xl">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-hi-2 lg:text-base">How a septic system works</p>
+              <h2 className="font-display text-forest text-5xl font-extrabold uppercase italic leading-[0.88] sm:text-6xl lg:text-7xl">
                 Out of sight.<br />
-                <span className="text-sage/60">Never out of mind.</span>
+                <span className="text-forest/35">Never out of mind.</span>
               </h2>
-              <p className="mt-4 max-w-md text-base text-white/65 lg:mt-6 lg:text-lg">
+              <p className="mt-4 max-w-md text-base text-muted lg:mt-6 lg:text-lg">
                 A quick look underground: how a home septic system works, and where we come in.
               </p>
             </div>
 
             {STEPS.map((st, i) => (
               <div key={st.n} className={`how-step how-step-${i} invisible absolute inset-0 flex flex-col justify-end lg:justify-center`}>
-                <span className="font-display text-6xl font-extrabold italic leading-none text-flow/90 lg:text-8xl">{st.n}</span>
-                <h3 className="mt-2 font-display text-4xl font-extrabold uppercase italic leading-[0.92] sm:text-5xl lg:mt-3">{st.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-white/70 lg:mt-5 lg:text-lg">{st.body}</p>
+                <span className="font-display text-6xl font-extrabold italic leading-none text-hi/90 lg:text-8xl">{st.n}</span>
+                <h3 className="mt-2 font-display text-forest text-4xl font-extrabold uppercase italic leading-[0.92] sm:text-5xl lg:mt-3">{st.title}</h3>
+                <p className="mt-3 text-base leading-relaxed text-muted lg:mt-5 lg:text-lg">{st.body}</p>
                 <div className="mt-4 flex flex-wrap gap-2 lg:mt-6">
                   {st.services.map((s) => (
-                    <span key={s} className="rounded-full border border-flow/40 bg-flow/10 px-3 py-1 text-xs lg:px-3.5 lg:py-1.5 lg:text-sm font-semibold uppercase tracking-wider text-flow">
+                    <span key={s} className="rounded-full border border-hi/40 bg-hi/10 px-3 py-1 text-xs lg:px-3.5 lg:py-1.5 lg:text-sm font-semibold uppercase tracking-wider text-hi-2">
                       {s}
                     </span>
                   ))}
@@ -170,11 +170,11 @@ export default function HowItWorks() {
             ))}
 
             <div className="how-outro invisible absolute inset-0 flex flex-col justify-end lg:justify-center">
-              <h3 className="font-display text-5xl font-extrabold uppercase italic leading-[0.9] lg:text-6xl">
+              <h3 className="font-display text-forest text-5xl font-extrabold uppercase italic leading-[0.9] lg:text-6xl">
                 One company.<br />
-                <span className="text-flow">The whole system.</span>
+                <span className="text-hi-2">The whole system.</span>
               </h3>
-              <p className="mt-4 max-w-md text-base text-white/70 lg:mt-5 lg:text-lg">
+              <p className="mt-4 max-w-md text-base text-muted lg:mt-5 lg:text-lg">
                 From the pipe leaving your house to the last trench in the field, we install it, fix it and keep it running.
               </p>
             </div>
@@ -184,24 +184,24 @@ export default function HowItWorks() {
 
       {/* Reduced motion: simple stacked version */}
       <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 motion-safe:hidden">
-        <p className="mb-3 font-semibold uppercase tracking-[0.25em] text-flow">How a septic system works</p>
-        <h2 className="font-display text-5xl font-extrabold uppercase italic leading-[0.9]">
-          Out of sight. <span className="text-sage/60">Never out of mind.</span>
+        <p className="mb-3 font-semibold uppercase tracking-[0.25em] text-hi-2">How a septic system works</p>
+        <h2 className="font-display text-forest text-5xl font-extrabold uppercase italic leading-[0.9]">
+          Out of sight. <span className="text-forest/35">Never out of mind.</span>
         </h2>
         <div className="how-scene relative -mx-4 mt-8 h-[260px] sm:-mx-6 sm:h-[360px]">
           <SepticScene id="how-m" className="h-full w-full" preserve="xMaxYMax slice" labels={false} />
-          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-forest-2 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-cream to-transparent" />
         </div>
-        <ol className="mt-8 space-y-8 border-l border-white/10 pl-6">
+        <ol className="mt-8 space-y-8 border-l border-ink/10 pl-6">
           {STEPS.map((st) => (
             <li key={st.n} className="how-mstep relative">
-              <span className="absolute -left-[31px] top-2 h-3 w-3 rounded-full bg-flow" />
-              <span className="font-display text-4xl font-extrabold italic text-flow">{st.n}</span>
-              <h3 className="font-display text-3xl font-extrabold uppercase italic">{st.title}</h3>
-              <p className="mt-2 text-white/70">{st.body}</p>
+              <span className="absolute -left-[31px] top-2 h-3 w-3 rounded-full bg-hi" />
+              <span className="font-display text-4xl font-extrabold italic text-hi-2">{st.n}</span>
+              <h3 className="font-display text-forest text-3xl font-extrabold uppercase italic">{st.title}</h3>
+              <p className="mt-2 text-muted">{st.body}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {st.services.map((s) => (
-                  <span key={s} className="rounded-full border border-flow/40 bg-flow/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-flow">
+                  <span key={s} className="rounded-full border border-hi/40 bg-hi/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-hi-2">
                     {s}
                   </span>
                 ))}
