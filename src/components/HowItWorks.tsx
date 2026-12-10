@@ -121,7 +121,7 @@ export default function HowItWorks() {
   );
 
   return (
-    <section id="how" data-scroll-offset="0" ref={root} className="relative bg-cream text-ink">
+    <section id="how" data-scroll-offset="0" ref={root} className="relative bg-cream text-ink" style={{ backgroundImage: "linear-gradient(to bottom, var(--color-paper), var(--color-cream) 240px)" }}>
       {/* Pinned cinematic walkthrough (all screen sizes) */}
       <div className="how-pin relative hidden h-[100svh] overflow-hidden motion-safe:block">
         <div className="how-scene absolute inset-x-0 top-0 h-[58%] lg:inset-0 lg:h-full">
@@ -129,7 +129,7 @@ export default function HowItWorks() {
         </div>
         <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r lg:block from-cream via-cream/90 to-transparent" style={{ maskImage: "linear-gradient(to right, #000 35%, transparent 66%)" }} />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-cream to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-cream to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-paper via-paper/75 to-transparent lg:h-56" />
         <div className="pointer-events-none absolute inset-x-0 top-[38%] h-[21%] bg-gradient-to-b from-transparent to-cream lg:hidden" />
 
         <div className="relative mx-auto flex h-full max-w-7xl items-end px-5 pb-28 sm:px-8 lg:items-center lg:px-6 lg:pb-0">
@@ -190,7 +190,7 @@ export default function HowItWorks() {
         </h2>
         <div className="how-scene relative -mx-4 mt-8 h-[260px] sm:-mx-6 sm:h-[360px]">
           <SepticScene id="how-m" className="h-full w-full" preserve="xMaxYMax slice" labels={false} />
-          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-cream to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-paper via-paper/75 to-transparent" />
         </div>
         <ol className="mt-8 space-y-8 border-l border-ink/10 pl-6">
           {STEPS.map((st) => (
