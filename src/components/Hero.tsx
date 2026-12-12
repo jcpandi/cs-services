@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowIcon, GoogleG, PhoneIcon, StarIcon } from "./Icons";
-import { PHONE_DISPLAY, PHONE_HREF, REVIEW_COUNT, REVIEW_RATING } from "@/lib/site";
+import { CTA_LABEL, PHONE_DISPLAY, PHONE_HREF, REVIEW_COUNT, REVIEW_RATING } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -93,17 +93,17 @@ export default function Hero() {
           <div className="hero-cta mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href={PHONE_HREF}
-              className="group flex items-center justify-center gap-3 rounded-2xl bg-hi px-6 py-4 text-white shadow-[0_18px_40px_-16px_rgba(217,105,43,0.9)] transition-colors hover:bg-hi-2"
+              className="group flex items-center justify-center gap-3 rounded-2xl bg-hi-2 px-6 py-4 text-white shadow-[0_18px_40px_-16px_rgba(217,105,43,0.9)] transition-colors hover:bg-hi-3"
             >
               <PhoneIcon className="h-5 w-5" />
-              <span className="text-lg font-semibold">Call Now</span>
-              <span className="border-l border-white/30 pl-3 text-lg font-semibold tracking-wide">{PHONE_DISPLAY}</span>
+              <span className="whitespace-nowrap text-lg font-semibold">Call Now</span>
+              <span className="whitespace-nowrap border-l border-white/30 pl-3 text-lg font-semibold tracking-wide">{PHONE_DISPLAY}</span>
             </a>
             <a
               href="#estimate"
-              className="group flex items-center justify-center gap-2 rounded-2xl bg-white/95 px-6 py-4 text-lg font-semibold text-forest transition-colors hover:bg-white"
+              className="group flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-white/95 px-6 py-4 text-lg font-semibold text-forest transition-colors hover:bg-white"
             >
-              Request an Estimate
+              {CTA_LABEL}
               <ArrowIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </a>
           </div>

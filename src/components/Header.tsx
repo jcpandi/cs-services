@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { NAV, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
+import { CTA_LABEL, NAV, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 import { PhoneIcon } from "./Icons";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -37,9 +37,9 @@ export default function Header() {
           <img src="/logo-cs-green.png" alt="CS Septic & Services" width={720} height={370} className="h-11 w-auto sm:h-12" />
         </a>
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Main">
           {NAV.map((n) => (
-            <a key={n.label} href={n.href} className="group relative text-[15px] font-semibold text-ink/80 transition-colors hover:text-ink">
+            <a key={n.label} href={n.href} className="group relative whitespace-nowrap text-[15px] font-semibold text-ink/80 transition-colors hover:text-ink">
               {n.label}
               <span className="absolute -bottom-1 left-0 h-0.5 w-0 rounded bg-hi transition-all duration-300 group-hover:w-full" />
             </a>
@@ -49,7 +49,7 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <a
             href={PHONE_HREF}
-            className="hidden items-center gap-2 text-[15px] font-semibold text-ink transition-colors hover:text-hi-2 md:flex"
+            className="hidden items-center gap-2 whitespace-nowrap pr-2 text-[15px] font-semibold text-ink transition-colors hover:text-hi-2 md:flex"
           >
             <span className="grid h-9 w-9 place-items-center rounded-full bg-sage text-forest">
               <PhoneIcon className="h-4 w-4" />
@@ -58,10 +58,16 @@ export default function Header() {
           </a>
           <a
             href={PHONE_HREF}
-            className="flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-forest-3 sm:px-5"
+            className="flex min-h-11 items-center gap-2 rounded-full bg-forest px-4 text-[15px] font-semibold text-white transition-colors hover:bg-forest-3 sm:px-5 md:hidden"
           >
-            <PhoneIcon className="h-4 w-4 md:hidden" />
+            <PhoneIcon className="h-4 w-4" />
             Call Now
+          </a>
+          <a
+            href="#estimate"
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-hi-2 px-5 text-[15px] font-semibold text-white transition-colors hover:bg-hi-3 md:flex"
+          >
+            {CTA_LABEL}
           </a>
           <button
             type="button"
@@ -91,8 +97,15 @@ export default function Header() {
               {n.label}
             </a>
           ))}
-          <a href={PHONE_HREF} className="mt-5 flex items-center justify-center gap-2 rounded-2xl bg-hi py-4 text-lg font-semibold text-white">
+          <a href={PHONE_HREF} className="mt-5 flex items-center justify-center gap-2 rounded-2xl bg-hi-2 py-4 text-lg font-semibold text-white">
             <PhoneIcon className="h-5 w-5" /> Call {PHONE_DISPLAY}
+          </a>
+          <a
+            href="#estimate"
+            onClick={() => setOpen(false)}
+            className="mt-3 flex items-center justify-center rounded-2xl border border-forest/25 py-4 text-lg font-semibold text-forest"
+          >
+            {CTA_LABEL}
           </a>
         </nav>
       )}

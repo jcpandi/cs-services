@@ -2,6 +2,9 @@
 export const PHONE_DISPLAY = "(555) 010-0123";
 export const PHONE_HREF = "tel:+15550100123";
 
+// The one label used on every estimate button. "Free" matches the wording in the brand video.
+export const CTA_LABEL = "Get a Free Estimate";
+
 // Placeholder Google review figures. Swap for the real numbers before launch.
 export const REVIEW_RATING = "5.0";
 export const REVIEW_COUNT = "120+";
@@ -65,5 +68,5 @@ export const NAV = [
   { label: "Why Us", href: "#why" },
   { label: "How It Works", href: "#how" },
   { label: "Problems", href: "#problems" },
-  { label: "Estimate", href: "#estimate" },
+  { label: "FAQ", href: "#faq" },
 ];

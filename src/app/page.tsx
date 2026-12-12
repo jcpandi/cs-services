@@ -8,10 +8,12 @@ import WhyUs from "@/components/WhyUs";
 import HowItWorksPhotos from "@/components/HowItWorksPhotos";
 import Problems from "@/components/Problems";
 import Estimate from "@/components/Estimate";
+import Faq from "@/components/Faq";
 import FinalCta from "@/components/FinalCta";
 import Footer from "@/components/Footer";
 import MobileCallBar from "@/components/MobileCallBar";
 import SmoothAnchors from "@/components/SmoothAnchors";
+import CtaTracking from "@/components/CtaTracking";
 
 export default function Home() {
   return (
@@ -26,11 +28,13 @@ export default function Home() {
         <HowItWorksPhotos />
         <Problems />
         <Estimate />
+        <Faq />
         <FinalCta />
       </main>
       <Footer />
       <MobileCallBar />
       <SmoothAnchors />
+      <CtaTracking />
     </>
   );
 }

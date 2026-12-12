@@ -91,7 +91,7 @@ export default function HowItWorksPhotos() {
         const st = ScrollTrigger.create({
           trigger: ".hp-pin",
           start: "top top",
-          end: "+=260%",
+          end: "+=160%",
           pin: true,
           anticipatePin: 1,
           snap: { snapTo: (v) => Math.round(v * last) / last, duration: { min: 0.2, max: 0.6 }, ease: "power1.inOut" },
@@ -140,7 +140,7 @@ export default function HowItWorksPhotos() {
       style={{ backgroundImage: "linear-gradient(to bottom, var(--color-paper), var(--color-cream) 240px)" }}
     >
       <div className="hp-pin relative lg:flex lg:h-[100svh] lg:items-center">
-        <div className="mx-auto grid w-full max-w-7xl gap-x-14 px-5 pb-20 pt-20 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:px-6 lg:pb-0 lg:pt-20">
+        <div className="mx-auto grid w-full max-w-7xl gap-x-14 px-5 pb-12 pt-12 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:px-6 lg:pb-0 lg:pt-20">
           {/* Heading */}
           <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
             <p className="hp-in-eyebrow mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-hi-2">How a septic system works</p>

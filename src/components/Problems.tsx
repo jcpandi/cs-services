@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { PHONE_DISPLAY, PHONE_HREF, SERVICES, type ServiceKey } from "@/lib/site";
+import { CTA_LABEL, PHONE_DISPLAY, PHONE_HREF, SERVICES, type ServiceKey } from "@/lib/site";
 import { ArrowIcon, PhoneIcon } from "./Icons";
 import { requestEstimate } from "./Services";
 
@@ -104,7 +104,7 @@ export default function Problems() {
   );
 
   return (
-    <section id="problems" ref={root} className="scroll-mt-20 bg-cream py-20 md:py-28">
+    <section id="problems" ref={root} className="scroll-mt-20 bg-cream py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="pb-head max-w-2xl">
           <p className="eyebrow mb-4">Common warning signs</p>
@@ -179,19 +179,19 @@ export default function Problems() {
                 <a
                   href={PHONE_HREF}
                   className={`inline-flex items-center justify-center gap-2.5 rounded-2xl px-6 py-4 text-lg font-semibold transition-colors ${
-                    sym.callFirst ? "bg-hi text-white hover:bg-hi-2" : "border border-forest/20 text-forest hover:border-forest"
+                    sym.callFirst ? "bg-hi-2 text-white hover:bg-hi-3" : "border border-forest/20 text-forest hover:border-forest"
                   }`}
                 >
                   <PhoneIcon className="h-5 w-5" /> Call {PHONE_DISPLAY}
                 </a>
                 <button
                   type="button"
-                  onClick={() => requestEstimate(sym.services[0])}
+                  onClick={() => requestEstimate(sym.services[0], "problems")}
                   className={`group inline-flex items-center justify-center gap-2.5 rounded-2xl px-6 py-4 text-lg font-semibold transition-colors ${
                     sym.callFirst ? "border border-forest/20 text-forest hover:border-forest" : "bg-forest text-white hover:bg-forest-3"
                   }`}
                 >
-                  Request an Estimate
+                  {CTA_LABEL}
                   <ArrowIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </button>
               </div>

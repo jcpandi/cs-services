@@ -1,4 +1,4 @@
-import { NAV, PHONE_DISPLAY, PHONE_HREF, SERVICES } from "@/lib/site";
+import { CTA_LABEL, NAV, PHONE_DISPLAY, PHONE_HREF, SERVICES } from "@/lib/site";
 import { PhoneIcon, PinIcon } from "./Icons";
 
 export default function Footer() {
@@ -51,13 +51,13 @@ export default function Footer() {
             <PinIcon className="mt-0.5 h-5 w-5 shrink-0 text-flow" /> Serving homeowners across South Carolina
           </p>
           <a href="#estimate" className="mt-6 inline-flex rounded-xl bg-white/10 px-5 py-3 font-semibold transition-colors hover:bg-white/20">
-            Request an Estimate
+            {CTA_LABEL}
           </a>
         </div>
       </div>
 
       <div className="mx-auto mt-14 max-w-7xl px-5 sm:px-8">
-        <p className="border-t border-white/10 pt-6 text-sm text-white/50">
+        <p className="border-t border-white/10 pt-6 text-sm text-white/65">
           © 2026 CS Septic &amp; Services. All rights reserved.
         </p>
       </div>

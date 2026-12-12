@@ -16,7 +16,8 @@
   --color-muted: #5b6660;
   /* Restrained accent */
   --color-hi: #d9692b;
-  --color-hi-2: #c45a1f;
+  --color-hi-2: #b9521a;
+  --color-hi-3: #9c4314;
   --color-flow: #ffb25b;
   --color-star: #fbbc05;
 
@@ -93,6 +94,9 @@ body {
 }
 .field::placeholder {
   color: rgb(20 34 28 / 0.4);
+}
+.field[aria-invalid="true"] {
+  border-color: #a32a12;
 }
 .field:focus {
   border-color: var(--color-forest);

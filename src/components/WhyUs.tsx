@@ -65,7 +65,7 @@ export default function WhyUs() {
   );
 
   return (
-    <section id="why" ref={root} className="scroll-mt-20 bg-paper py-20 md:py-28">
+    <section id="why" ref={root} className="scroll-mt-20 bg-paper py-12 md:py-16">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <div className="why-photos">
           {/* Desktop: brand video. Phones and tablets keep the photo. */}

@@ -35,12 +35,24 @@ Three layers, so nothing gets indexed while this is a preview:
 ## Sections
 
 Header (sticky, phone + Call Now) → Hero (full-bleed truck photo, Google rating, Call Now +
-Request an Estimate) → Trust strip → Services (6 photo cards; clicking one preselects it in the
+Get a Free Estimate) → Trust strip → Services (6 photo cards; clicking one preselects it in the
 estimate form) → Why Us (photo split) → How it works (pinned on desktop: the four steps
 on the left with a progress rail, and a photo on the right that changes per step; the older
 animated illustration, `HowItWorks.tsx` + `SepticScene.tsx`, is kept but not rendered) → "Something not working right?" symptom picker
-(guidance only, not a diagnosis) → Estimate form (demo, not wired up) → Final CTA → Footer.
+(guidance only, not a diagnosis) → Estimate form (demo, not wired up) → FAQ → Final CTA → Footer.
 Phones also get a sticky call bar.
+
+## Conversion tracking
+
+`src/lib/track.ts` pushes events to `window.dataLayer`, ready for Google Tag Manager / GA4 (no container is
+installed yet): `call_click`, `estimate_click`, `estimate_form_start`, `estimate_form_error`,
+`estimate_form_submit`. No names, numbers or message text are included.
+
+The estimate button wording is `CTA_LABEL` in `src/lib/site.ts`. It says "free" to match the brand video;
+change it there if estimates aren't free.
+
+**The form doesn't send anything yet.** It shows a thank-you message but the request goes nowhere, so connect it
+(`onSubmit` in `src/components/Estimate.tsx`) before sending real traffic to the page.
 
 ## Photos
 

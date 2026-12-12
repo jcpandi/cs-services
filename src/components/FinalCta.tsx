@@ -4,7 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
+import { CTA_LABEL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 import { ArrowIcon, PhoneIcon } from "./Icons";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -34,7 +34,7 @@ export default function FinalCta() {
   );
 
   return (
-    <section ref={root} aria-labelledby="cta-title" className="bg-paper px-3 pb-3 sm:px-5 sm:pb-5">
+    <section ref={root} data-cta-area="final-cta" aria-labelledby="cta-title" className="bg-cream px-3 pb-3 sm:px-5 sm:pb-5">
       <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -49,7 +49,7 @@ export default function FinalCta() {
         />
         <div className="absolute inset-0 bg-forest-2/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-forest-2/95 lg:via-forest-2/70 lg:to-forest/10" />
 
-        <div className="cta-copy relative mx-auto max-w-7xl px-6 py-20 sm:px-10 md:py-28">
+        <div className="cta-copy relative mx-auto max-w-7xl px-6 py-16 sm:px-10 md:py-24">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-flow">South Carolina septic service</p>
           <h2 id="cta-title" className="display max-w-3xl text-[clamp(3rem,7vw,6rem)] text-white">
             Need septic service? <span className="text-flow">Let&apos;s talk.</span>
@@ -63,7 +63,7 @@ export default function FinalCta() {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
               href={PHONE_HREF}
-              className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-hi px-7 py-4 text-lg font-semibold text-white transition-colors hover:bg-hi-2"
+              className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-hi-2 px-7 py-4 text-lg font-semibold text-white transition-colors hover:bg-hi-3"
             >
               <PhoneIcon className="h-5 w-5" /> Call Now
             </a>
@@ -71,7 +71,7 @@ export default function FinalCta() {
               href="#estimate"
               className="group inline-flex items-center justify-center gap-2.5 rounded-2xl bg-white px-7 py-4 text-lg font-semibold text-forest transition-colors hover:bg-cream"
             >
-              Request an Estimate
+              {CTA_LABEL}
               <ArrowIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </a>
           </div>

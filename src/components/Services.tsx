@@ -4,14 +4,16 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { SERVICES, type ServiceKey } from "@/lib/site";
+import { CTA_LABEL, SERVICES, type ServiceKey } from "@/lib/site";
 import { smoothScrollTo } from "@/lib/smoothScroll";
+import { track } from "@/lib/track";
 import { ArrowIcon } from "./Icons";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /** Jump to the estimate form with this service preselected. */
-export function requestEstimate(service: ServiceKey | "") {
+export function requestEstimate(service: ServiceKey | "", area: string) {
+  track("estimate_click", { area, service });
   window.dispatchEvent(new CustomEvent("cs:estimate", { detail: service }));
   smoothScrollTo("#estimate");
 }
@@ -53,7 +55,7 @@ export default function Services() {
   );
 
   return (
-    <section id="services" ref={root} className="bg-cream py-20 md:py-28">
+    <section id="services" ref={root} className="bg-cream py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="svc-head mb-12 grid gap-6 md:mb-16 md:grid-cols-[1.2fr_1fr] md:items-end">
           <div>
@@ -71,9 +73,9 @@ export default function Services() {
             <article key={s.key} id={`service-${s.key}`} className="svc-card group scroll-mt-28 rounded-[22px]">
               <button
                 type="button"
-                onClick={() => requestEstimate(s.key)}
-                className="block w-full text-left"
-                aria-label={`${s.title}: request an estimate`}
+                onClick={() => requestEstimate(s.key, "services")}
+                className="block w-full cursor-pointer text-left"
+                aria-label={`${s.title}: ${CTA_LABEL.toLowerCase()}`}
               >
                 <div className="relative overflow-hidden rounded-[22px] bg-cream-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -94,7 +96,7 @@ export default function Services() {
                     <h3 className="font-display text-[1.9rem] font-bold uppercase italic leading-none text-forest">{s.title}</h3>
                     <p className="mt-2.5 text-[16px] leading-relaxed text-muted">{s.blurb}</p>
                     <span className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-semibold text-hi-2">
-                      Learn more
+                      {CTA_LABEL}
                       <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </span>
                   </div>
