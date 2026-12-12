@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
+import BrandVideo from "./BrandVideo";
 import { ChatIcon, LayersIcon, PhoneIcon, PinIcon, WrenchIcon } from "./Icons";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -50,14 +51,6 @@ export default function WhyUs() {
           ease: "power2.out",
           scrollTrigger: { trigger: ".why-photos", start: "top 80%" },
         });
-        gsap.from(".why-photo-inset", {
-          y: 60,
-          autoAlpha: 0,
-          duration: 1.1,
-          delay: 0.35,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".why-photos", start: "top 80%" },
-        });
         gsap.from(".why-copy > *", {
           y: 30,
           autoAlpha: 0,
@@ -73,9 +66,13 @@ export default function WhyUs() {
 
   return (
     <section id="why" ref={root} className="scroll-mt-20 bg-paper py-20 md:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
-        <div className="why-photos relative pb-16 sm:pb-20 lg:pb-0">
-          <div className="why-photo-main overflow-hidden rounded-[28px]">
+      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+        <div className="why-photos">
+          {/* Desktop: brand video. Phones and tablets keep the photo. */}
+          <div className="why-photo-main ml-auto hidden w-[86%] max-w-[400px] lg:block">
+            <BrandVideo />
+          </div>
+          <div className="why-photo-main overflow-hidden rounded-[28px] lg:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/photos/why-install.webp"
@@ -83,18 +80,7 @@ export default function WhyUs() {
               width={1408}
               height={768}
               loading="lazy"
-              className="aspect-[4/5] w-full object-cover object-[49%_center] sm:aspect-[5/4] lg:aspect-[4/5]"
-            />
-          </div>
-          <div className="why-photo-inset absolute -bottom-2 right-4 w-[52%] overflow-hidden rounded-[22px] border-[6px] border-paper shadow-[0_30px_60px_-30px_rgba(20,34,28,0.6)] sm:right-8 lg:-bottom-10 lg:-right-8">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/photos/why-lid.webp"
-              alt="Technician in a hard hat kneeling on the lawn to open a septic tank lid"
-              width={900}
-              height={678}
-              loading="lazy"
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-[4/5] w-full object-cover object-[49%_center] sm:aspect-[5/4]"
             />
           </div>
         </div>

@@ -52,7 +52,9 @@ Phones also get a sticky call bar.
   of CS's own truck before launch.
 - `cta-truck*.webp` (behind "Need septic service? Let's talk."): client-supplied photo. The other
   company's logo on the tank, door and shirt was removed and replaced with CS branding digitally.
-- `why-install.webp`, `why-lid.webp` (Why Us section): client-supplied photos.
+- `why-install.webp` (Why Us section), `why-lid.webp` (currently unused): client-supplied photos.
+  `why-install.webp` only shows on phones and tablets; desktop shows `public/videos/cs-septic.mp4`
+  instead (speed and end pause are `PLAYBACK_RATE` / `END_HOLD_MS` in `src/components/BrandVideo.tsx`).
 - `how-*.jpg` (How it works): Pexels photos 17158688 (house), 38146892 (tank), 29274530
   (pipework) and 37627672 (drain field trench).
 - `tree-*.webp`: rendered tree cut-outs for the (hidden) animated illustration.
